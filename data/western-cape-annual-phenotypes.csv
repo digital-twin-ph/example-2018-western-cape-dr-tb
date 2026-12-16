@@ -1,0 +1,25 @@
+year,year_date,full_year,phenotype,cases,year_total
+2008,2008-01-01,yes,MDR (RIF+INH),2031,58744
+2008,2008-01-01,yes,RIF-monoresistant,447,58744
+2008,2008-01-01,yes,INH-monoresistant,987,58744
+2008,2008-01-01,yes,No resistance recorded,55279,58744
+2009,2009-01-01,yes,MDR (RIF+INH),1409,46034
+2009,2009-01-01,yes,RIF-monoresistant,421,46034
+2009,2009-01-01,yes,INH-monoresistant,812,46034
+2009,2009-01-01,yes,No resistance recorded,43392,46034
+2010,2010-01-01,yes,MDR (RIF+INH),1379,42402
+2010,2010-01-01,yes,RIF-monoresistant,336,42402
+2010,2010-01-01,yes,INH-monoresistant,775,42402
+2010,2010-01-01,yes,No resistance recorded,39912,42402
+2011,2011-01-01,yes,MDR (RIF+INH),1374,34432
+2011,2011-01-01,yes,RIF-monoresistant,329,34432
+2011,2011-01-01,yes,INH-monoresistant,708,34432
+2011,2011-01-01,yes,No resistance recorded,32021,34432
+2012,2012-01-01,yes,MDR (RIF+INH),1259,26350
+2012,2012-01-01,yes,RIF-monoresistant,368,26350
+2012,2012-01-01,yes,INH-monoresistant,533,26350
+2012,2012-01-01,yes,No resistance recorded,24190,26350
+2013,2013-01-01,no,MDR (RIF+INH),748,14786
+2013,2013-01-01,no,RIF-monoresistant,217,14786
+2013,2013-01-01,no,INH-monoresistant,254,14786
+2013,2013-01-01,no,No resistance recorded,13567,14786

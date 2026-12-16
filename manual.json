@@ -1,0 +1,147 @@
+{
+  "schema": "fieldwork/worked-example-manual/1",
+  "example": "urn:fieldwork:example:western-cape-dr-tb-2018",
+  "intro": "Three workflows analyzing 222,748 microbiologically confirmed tuberculosis laboratory records across 397 clinics and 25 local municipalities in South Africa’s Western Cape Province (2008–2013; McIntosh et al., PLoS Med 2018, Dryad CC0-1.0). Every table and boundary file is bundled in this repository so all workflows run offline on a fresh device.",
+  "workflows": [
+    {
+      "name": "Where in the Western Cape is drug-resistant TB concentrated?",
+      "steps": [
+        {
+          "note": "Start with the Western Cape’s 25 local municipalities (geoBoundaries ZAF/ADM3, 2020, CC BY 3.0 IGO) paired with exact subdistrict and clinic aggregates derived from McIntosh et al. 2018 (Dryad CC0-1.0, 222,748 rows; 597/597 raw coordinates matched)."
+        },
+        {
+          "source": {
+            "site": "McIntosh et al., PLoS Med 2018 (Dryad doi:10.5061/dryad.34hp52d, CC0-1.0) & geoBoundaries ZAF/ADM3 (CC BY 3.0 IGO)",
+            "from": "https://datadryad.org/dataset/doi:10.5061/dryad.34hp52d",
+            "names": [
+              "western-cape-subdistricts.csv",
+              "western-cape-clinics.csv",
+              "western-cape-25-subdistricts.geojson"
+            ],
+            "how": "Prepared deterministically by scripts/prepare.py and carried in data/ and geo/."
+          }
+        },
+        { "add": "study_area", "as": "wc_area" },
+        { "add": "table_input", "as": "sub_wide" },
+        { "add": "point_input", "as": "clinics_pts" },
+        {
+          "note": "Compute subdistrict rifampicin-resistance percentages (point rates for mapping and rule classification, plus 95% intervals: exact Clopper-Pearson for Laingsburg n = 273, Wilson score for the other 24 municipalities) and MDR-TB percentages."
+        },
+        { "add": "rate", "as": "rif_rate" },
+        { "connect": { "from": "sub_wide", "to": "rif_rate", "port": "records" } },
+        { "add": "rate", "as": "rif_ci" },
+        { "connect": { "from": "sub_wide", "to": "rif_ci", "port": "records" } },
+        { "add": "rate", "as": "mdr_rate" },
+        { "connect": { "from": "sub_wide", "to": "mdr_rate", "port": "records" } },
+        { "add": "chart_output", "as": "chart_rif_ci" },
+        { "connect": { "from": "rif_ci", "to": "chart_rif_ci", "port": "records" } },
+        {
+          "note": "Classify subdistricts into RR-TB burden tiers (>= 8%, 5% to < 8%, < 5%) with apply_ruleset, join rates onto the 25 municipalities, and test spatial clustering with queen-contiguity Moran’s I (999 shuffles)."
+        },
+        { "add": "apply_ruleset", "as": "burden_rule" },
+        { "connect": { "from": "rif_rate", "to": "burden_rule", "port": "subjects" } },
+        { "add": "table_output", "as": "tbl_burden" },
+        { "connect": { "from": "burden_rule", "to": "tbl_burden", "port": "table" } },
+        { "add": "join_table_to_area", "as": "join_rif" },
+        { "connect": { "from": "rif_rate", "to": "join_rif", "port": "records" } },
+        { "connect": { "from": "wc_area", "to": "join_rif", "port": "area" } },
+        { "add": "spatial_autocorrelation", "as": "moran_rif" },
+        { "connect": { "from": "join_rif", "to": "moran_rif", "port": "polygons" } },
+        { "add": "map_output", "as": "map_rif" },
+        { "connect": { "from": "moran_rif", "to": "map_rif", "port": "polygons" } },
+        { "connect": { "from": "wc_area", "to": "map_rif", "port": "area" } },
+        { "add": "join_table_to_area", "as": "join_mdr" },
+        { "connect": { "from": "mdr_rate", "to": "join_mdr", "port": "records" } },
+        { "connect": { "from": "wc_area", "to": "join_mdr", "port": "area" } },
+        { "add": "map_output", "as": "map_mdr" },
+        { "connect": { "from": "join_mdr", "to": "map_mdr", "port": "polygons" } },
+        { "connect": { "from": "clinics_pts", "to": "map_mdr", "port": "points" } },
+        { "connect": { "from": "wc_area", "to": "map_mdr", "port": "area" } },
+        { "run": true },
+        {
+          "see": "Matzikama (12.07% RIF, 9.50% MDR) and Cederberg (10.82% RIF, 9.64% MDR) lead the province nearly threefold above City of Cape Town (4.35% RIF, 3.55% MDR), yet Cape Town’s 154 clinics hold 67.7% of all records (150,870) and 65.3% of MDR cases (5,353 / 8,200). Moran’s I = 0.473 (z = 3.87, permutation p = 0.001): Matzikama is High-among-high, while Cape Agulhas, Overstrand, Theewaterskloof, and Breede Valley form a Low-among-low cluster."
+        }
+      ]
+    },
+    {
+      "name": "What does rifampicin-only screening miss, and why did the percentage rise?",
+      "steps": [
+        {
+          "note": "Load annual Western Cape TB totals and phenotype breakdowns (2008–2013, noting that 2013 ends mid-year)."
+        },
+        {
+          "source": {
+            "site": "McIntosh et al., PLoS Med 2018 (Dryad CC0-1.0)",
+            "from": "https://datadryad.org/dataset/doi:10.5061/dryad.34hp52d",
+            "names": [
+              "western-cape-annual-totals.csv",
+              "western-cape-annual-phenotypes.csv"
+            ],
+            "how": "Lossless annual sums from all 222,748 laboratory rows via scripts/prepare.py."
+          }
+        },
+        { "add": "table_input", "as": "annual_wide" },
+        { "add": "table_input", "as": "annual_pheno" },
+        { "add": "rate", "as": "yr_rif_ci" },
+        { "connect": { "from": "annual_wide", "to": "yr_rif_ci", "port": "records" } },
+        { "add": "chart_output", "as": "chart_yr_rif" },
+        { "connect": { "from": "yr_rif_ci", "to": "chart_yr_rif", "port": "records" } },
+        { "add": "rate", "as": "yr_inh_mono_ci" },
+        { "connect": { "from": "annual_wide", "to": "yr_inh_mono_ci", "port": "records" } },
+        { "add": "chart_output", "as": "chart_yr_inh_mono" },
+        { "connect": { "from": "yr_inh_mono_ci", "to": "chart_yr_inh_mono", "port": "records" } },
+        { "add": "select_rows", "as": "res_only" },
+        { "connect": { "from": "annual_pheno", "to": "res_only", "port": "records" } },
+        { "add": "group_table", "as": "pheno_totals" },
+        { "connect": { "from": "res_only", "to": "pheno_totals", "port": "records" } },
+        { "add": "chart_output", "as": "chart_phenotypes" },
+        { "connect": { "from": "pheno_totals", "to": "chart_phenotypes", "port": "records" } },
+        { "add": "group_table", "as": "denom_by_yr" },
+        { "connect": { "from": "annual_pheno", "to": "denom_by_yr", "port": "records" } },
+        { "add": "chart_output", "as": "chart_denom_drop" },
+        { "connect": { "from": "denom_by_yr", "to": "chart_denom_drop", "port": "records" } },
+        { "run": true },
+        {
+          "see": "Of 14,387 resistant records, 8,200 (57.0%) are MDR, 4,069 (28.3%) are INH-monoresistant (missed by RIF-only screening), and 2,118 (14.7%) are RIF-monoresistant. Annual RIF% rises from 4.22% (2008) to 6.53% (2013), but total records fall fourfold from 58,744 to 14,786 (half-year 2013 + first-test cohort truncation + Xpert rollout)."
+        }
+      ]
+    },
+    {
+      "name": "How does rifampicin resistance vary by age, sex, and subdistrict scale?",
+      "steps": [
+        {
+          "note": "Stratify all 222,748 records by age band and sex without dropping missing values, and describe subdistrict volumes across the 6 districts."
+        },
+        {
+          "source": {
+            "site": "McIntosh et al., PLoS Med 2018 (Dryad CC0-1.0)",
+            "from": "https://datadryad.org/dataset/doi:10.5061/dryad.34hp52d",
+            "names": [
+              "western-cape-demographics.csv",
+              "western-cape-subdistricts.csv"
+            ],
+            "how": "Prepared deterministically by scripts/prepare.py."
+          }
+        },
+        { "add": "table_input", "as": "demo_wide" },
+        { "add": "table_input", "as": "sub_long" },
+        { "add": "rate", "as": "age_rif_ci" },
+        { "connect": { "from": "demo_wide", "to": "age_rif_ci", "port": "records" } },
+        { "add": "chart_output", "as": "chart_age_rif" },
+        { "connect": { "from": "age_rif_ci", "to": "chart_age_rif", "port": "records" } },
+        { "add": "rate", "as": "sex_rif_ci" },
+        { "connect": { "from": "demo_wide", "to": "sex_rif_ci", "port": "records" } },
+        { "add": "chart_output", "as": "chart_sex_rif" },
+        { "connect": { "from": "sex_rif_ci", "to": "chart_sex_rif", "port": "records" } },
+        { "add": "descriptive_statistics", "as": "desc_sub" },
+        { "connect": { "from": "sub_long", "to": "desc_sub", "port": "records" } },
+        { "add": "table_output", "as": "tbl_desc_sub" },
+        { "connect": { "from": "desc_sub", "to": "tbl_desc_sub", "port": "table" } },
+        { "run": true },
+        {
+          "see": "Among recorded ages, RIF% peaks in ages 25–34 (4.94%) and 35–44 (4.89%) and is lowest in 0–14 (2.36%) and 65+ (2.70%), while unrecorded age (19,084 records) carries the highest rate of all (5.33%). Female (4.68%) and Male (4.64%) rates are nearly identical."
+        }
+      ]
+    }
+  ]
+}

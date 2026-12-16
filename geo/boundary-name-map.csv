@@ -1,0 +1,26 @@
+subdistrict,district,geoboundaries_shapeName,geoboundaries_shapeID,admin_level,clinic_codes,laboratory_records,match_kind
+Beaufort West,Central Karoo,Beaufort West,15628383B46275674627540,ADM3,13,1819,exact-point-in-polygon
+Bergrivier,West Coast,Bergrivier,15628383B4913573600740,ADM3,3,1665,exact-point-in-polygon
+Bitou,Garden Route,Bitou,15628383B70327245637461,ADM3,5,1475,exact-point-in-polygon
+Breede Valley,Cape Winelands,Breede Valley,15628383B46768042592549,ADM3,16,5857,exact-point-in-polygon
+Cape Agulhas,Overberg,Cape Agulhas,15628383B45277998127708,ADM3,5,1778,exact-point-in-polygon
+Cederberg,West Coast,Cederberg,15628383B588317222273,ADM3,6,2116,exact-point-in-polygon
+City of Cape Town,City of Cape Town,City of Cape Town,15628383B95865124382580,ADM3,154,150870,exact-point-in-polygon
+Drakenstein,Cape Winelands,Drakenstein,15628383B58344705808288,ADM3,23,7520,exact-point-in-polygon
+George,Garden Route,George,15628383B23729286231059,ADM3,13,5739,exact-point-in-polygon
+Hessequa,Garden Route,Hessequa,15628383B36762535834519,ADM3,7,1007,exact-point-in-polygon
+Kannaland,Garden Route,Kannaland,15628383B76119886441371,ADM3,4,615,exact-point-in-polygon
+Knysna,Garden Route,Knysna,15628383B74708406235770,ADM3,7,1696,exact-point-in-polygon
+Laingsburg,Central Karoo,Laingsburg,15628383B34503575796370,ADM3,1,273,exact-point-in-polygon
+Langeberg,Cape Winelands,Langeberg,15628383B41752648432939,ADM3,13,2677,exact-point-in-polygon
+Matzikama,West Coast,Matzikama,15628383B66088030322014,ADM3,14,3273,exact-point-in-polygon
+Mossel Bay,Garden Route,Mossel Bay,15628383B56565941834020,ADM3,12,2650,exact-point-in-polygon
+Oudtshoorn,Garden Route,Oudtshoorn,15628383B24950367245541,ADM3,7,2081,exact-point-in-polygon
+Overstrand,Overberg,Overstrand,15628383B80696664936096,ADM3,7,3726,exact-point-in-polygon
+Prince Albert,Central Karoo,Prince Albert,15628383B22315624477969,ADM3,4,363,exact-point-in-polygon
+Saldanha Bay,West Coast,Saldanha Bay,15628383B22918874206511,ADM3,12,3361,exact-point-in-polygon
+Stellenbosch,Cape Winelands,Stellenbosch,15628383B53810498400879,ADM3,16,5637,exact-point-in-polygon
+Swartland,West Coast,Swartland,15628383B41108868323970,ADM3,15,3742,exact-point-in-polygon
+Swellendam,Overberg,Swellendam,15628383B28198425114752,ADM3,5,1225,exact-point-in-polygon
+Theewaterskloof,Overberg,Theewaterskloof,15628383B17742819019912,ADM3,22,7995,exact-point-in-polygon
+Witzenberg,Cape Winelands,Witzenberg,15628383B53438128232803,ADM3,13,3588,exact-point-in-polygon

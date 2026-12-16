@@ -1,0 +1,26 @@
+subdistrict,district,clinic_codes,total_tested,rif_resistant,inh_resistant,mdr,rif_mono,inh_mono,neither_recorded
+Beaufort West,Central Karoo,13,1819,96,113,68,28,45,1678
+Bergrivier,West Coast,3,1665,59,87,53,6,34,1572
+Bitou,Garden Route,5,1475,130,131,101,29,30,1315
+Breede Valley,Cape Winelands,16,5857,273,358,171,102,187,5397
+Cape Agulhas,Overberg,5,1778,29,52,20,9,32,1717
+Cederberg,West Coast,6,2116,229,244,204,25,40,1847
+City of Cape Town,City of Cape Town,154,150870,6557,7687,5357,1200,2330,141983
+Drakenstein,Cape Winelands,23,7520,467,553,357,110,196,6857
+George,Garden Route,13,5739,364,455,276,88,179,5196
+Hessequa,Garden Route,7,1007,52,84,39,13,45,910
+Kannaland,Garden Route,4,615,41,45,30,11,15,559
+Knysna,Garden Route,7,1696,84,124,63,21,61,1551
+Laingsburg,Central Karoo,1,273,7,9,4,3,5,261
+Langeberg,Cape Winelands,13,2677,85,131,60,25,71,2521
+Matzikama,West Coast,14,3273,395,373,311,84,62,2816
+Mossel Bay,Garden Route,12,2650,205,296,168,37,128,2317
+Oudtshoorn,Garden Route,7,2081,128,110,73,55,37,1916
+Overstrand,Overberg,7,3726,75,95,48,27,47,3604
+Prince Albert,Central Karoo,4,363,20,27,18,2,9,334
+Saldanha Bay,West Coast,12,3361,139,145,112,27,33,3189
+Stellenbosch,Cape Winelands,16,5637,177,209,138,39,71,5389
+Swartland,West Coast,15,3742,277,331,230,47,101,3364
+Swellendam,Overberg,5,1225,52,90,46,6,44,1129
+Theewaterskloof,Overberg,22,7995,195,256,132,63,124,7676
+Witzenberg,Cape Winelands,13,3588,182,264,121,61,143,3263

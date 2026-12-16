@@ -1,0 +1,398 @@
+location_code,city,subdistrict,district,latitude,longitude,small_clinic_under_20,total_tested,rif_resistant,inh_resistant,mdr,rif_mono,inh_mono,neither_recorded
+AANHE,"Cloetesville, Stellenbosch",Stellenbosch,Cape Winelands,-33.91003,18.85504,no,761,26,29,22,4,7,728
+ABBOD,"Abbotsdale, Malmesbury",Swartland,West Coast,-33.48694,18.67584,no,37,2,3,2,0,1,34
+ABDDH,"Kewtown, Athlone",City of Cape Town,City of Cape Town,-33.95892,18.51781,no,503,6,13,5,1,8,489
+ADRIA,Clarkes Estate,City of Cape Town,City of Cape Town,-33.93802,18.58464,no,1463,52,62,47,5,15,1396
+ALBDC,Brooklyn,City of Cape Town,City of Cape Town,-33.90749,18.48174,no,138,12,13,11,1,2,124
+ALBET,Albertinia,Hessequa,Garden Route,-34.20407,21.58589,no,179,7,21,5,2,16,156
+ALBOW,Brooklyn,City of Cape Town,City of Cape Town,-33.91072,18.48407,no,1930,97,115,89,8,26,1807
+ALMAC,"Kwanonqaba, Mossel Bay",Mossel Bay,Garden Route,-34.18083,22.09222,no,1401,100,126,72,28,54,1247
+ALPHC,Constantia,City of Cape Town,City of Cape Town,-34.02197,18.44440,no,41,4,5,4,0,1,36
+ALPHE,Constantia,City of Cape Town,City of Cape Town,-34.02197,18.44440,yes,2,0,1,0,0,1,1
+ANNIE,Ceres,Witzenberg,Cape Winelands,-33.36666,19.31667,no,162,13,15,12,1,3,146
+ASHBU,Montagu,Langeberg,Cape Winelands,-33.76821,20.14975,yes,6,0,1,0,0,1,5
+BARRY,Barrydale,Swellendam,Overberg,-33.90518,20.72673,no,133,7,13,7,0,6,120
+BEAM1,Beaufort West,Beaufort West,Central Karoo,-32.35378,22.58616,yes,6,0,1,0,0,1,5
+BEAM2,Beaufort West,Beaufort West,Central Karoo,-32.35379,22.58616,yes,1,0,0,0,0,0,1
+BEAUO,Beaufort West,Beaufort West,Central Karoo,-32.34833,22.58306,no,318,19,28,14,5,14,285
+BELCH,"Bellville, Cape Town",City of Cape Town,City of Cape Town,-33.91467,18.64313,no,519,15,23,13,2,10,494
+BELDH,Belhar,City of Cape Town,City of Cape Town,-33.94486,18.65128,no,272,1,3,1,0,2,269
+BELLA,"Bella Vista, Ceres",Witzenberg,Cape Winelands,-33.33290,19.32030,yes,3,0,0,0,0,0,3
+BELLS,Bellville South,City of Cape Town,City of Cape Town,-33.91515,18.64098,no,754,39,46,30,9,16,699
+BERGG,Robertson,Langeberg,Cape Winelands,-33.79262,19.88857,no,382,16,24,8,8,16,350
+BERGR,Wellington,Drakenstein,Cape Winelands,-33.61704,18.98641,no,206,11,18,10,1,8,187
+BIRDT,Paarl,Stellenbosch,Cape Winelands,-33.92778,18.85722,no,41,2,2,2,0,0,39
+BISDH,Bishop Lavis,City of Cape Town,City of Cape Town,-33.94896,18.58701,no,699,25,27,21,4,6,668
+BISHO,Bishop Lavis,City of Cape Town,City of Cape Town,-33.94896,18.58701,no,932,42,45,38,4,7,883
+BITTE,Bitterfontein,Matzikama,West Coast,-31.03611,18.26611,no,63,7,6,6,1,0,56
+BLANC,Blanco,George,Garden Route,-33.94325,22.41241,no,258,18,11,8,10,3,237
+BLOEK,"Bloekombos, Kraaifontein",City of Cape Town,City of Cape Town,-33.84366,18.75048,no,2404,97,94,69,28,25,2282
+BLUED,"Blue Downs, Cape Town",City of Cape Town,City of Cape Town,-34.00000,18.69750,no,1113,37,46,28,9,18,1058
+BONGU,"Bhongolethu, Oudtshoorn",Oudtshoorn,Garden Route,-33.60416,22.23019,no,485,30,29,20,10,9,446
+BONMO,Bonnievale,Langeberg,Cape Winelands,-33.93535,20.07809,no,24,1,0,0,1,0,23
+BONNI,Bonnievale,Langeberg,Cape Winelands,-33.94131,20.09468,no,129,1,3,1,0,2,126
+BOSSI,NA,Breede Valley,Cape Winelands,-33.64889,19.43767,no,115,4,4,2,2,2,109
+BOTHA,Bothasig,City of Cape Town,City of Cape Town,-33.85644,18.53670,yes,1,0,0,0,0,0,1
+BOTHS,Bothasig,City of Cape Town,City of Cape Town,-33.85644,18.53670,no,106,4,4,3,1,1,101
+BOTRI,Botrivier,Theewaterskloof,Overberg,-34.23060,19.19874,no,287,1,5,1,0,4,282
+BRACN,Brackenfell,City of Cape Town,City of Cape Town,-33.86666,18.68334,no,289,9,16,9,0,7,273
+BRANW,Brandwacht,Mossel Bay,Garden Route,-34.05194,22.05444,no,107,0,2,0,0,2,105
+BREDA,Bredasdorp,Cape Agulhas,Overberg,-34.53333,20.04167,no,1162,27,46,19,8,27,1108
+BREED,Worcester,Breede Valley,Cape Winelands,-33.64459,19.46098,no,212,5,3,3,2,0,207
+BREER,Breerivier,Witzenberg,Cape Winelands,-33.52861,19.20833,no,101,4,3,2,2,1,96
+BRIDG,"Bridgton, Oudtshoorn",Oudtshoorn,Garden Route,-33.60708,22.21936,no,635,51,43,29,22,14,570
+BRIGH,Kraaifontein,City of Cape Town,City of Cape Town,-33.84174,18.70786,no,243,9,10,9,0,1,233
+BRVHD,Worcester,Breede Valley,Cape Winelands,-33.64459,19.46098,no,639,39,47,26,13,21,579
+BUFFJ,Buffeljagsrivier,Swellendam,Overberg,-34.04838,20.52282,no,160,2,12,2,0,10,148
+CADHD,Caledon,Theewaterskloof,Overberg,-34.22447,19.42523,yes,19,0,0,0,0,0,19
+CAL,Caledon,Theewaterskloof,Overberg,-34.23138,19.42524,yes,3,1,0,0,1,0,2
+CALED,Caledon,Theewaterskloof,Overberg,-34.23138,19.42524,no,731,26,22,13,13,9,696
+CALID,Calitzdorp,Kannaland,Garden Route,-33.52915,21.68047,no,218,13,14,9,4,5,200
+CALM1,Caledon,Theewaterskloof,Overberg,-34.23138,19.42524,no,116,1,5,1,0,4,111
+CALM2,Caledon,Theewaterskloof,Overberg,-34.23138,19.42524,no,91,4,0,0,4,0,87
+CALM3,Caledon,Theewaterskloof,Overberg,-34.23138,19.42524,no,71,1,1,1,0,0,70
+CAPCL,NA,City of Cape Town,City of Cape Town,-33.91491,18.56580,yes,1,0,0,0,0,0,1
+CAPET,NA,City of Cape Town,City of Cape Town,-33.98139,18.67750,yes,1,0,0,0,0,0,1
+CARIN,Kuilsriver,City of Cape Town,City of Cape Town,-33.92714,18.67657,no,178,11,14,11,0,3,164
+CERES,Ceres,Witzenberg,Cape Winelands,-33.36351,19.30134,no,442,17,32,14,3,18,407
+CERHD,"Bella Vista, Ceres",Witzenberg,Cape Winelands,-33.33290,19.32030,no,595,25,30,15,10,15,555
+CHAPE,Woodstock,City of Cape Town,City of Cape Town,-33.92884,18.43993,no,1189,83,110,74,9,36,1070
+CHATS,"Chattsworth, Malmesbury",Swartland,West Coast,-33.54806,18.58417,no,32,3,3,3,0,0,29
+CHC40,Worcester,Breede Valley,Cape Winelands,-33.64459,19.46098,no,467,22,33,13,9,20,425
+CITRU,Citrusdale,Cederberg,West Coast,-32.58191,19.00809,no,615,57,58,46,11,12,546
+CLANW,Clanwilliam,Cederberg,West Coast,-32.17861,18.89111,no,877,130,135,120,10,15,732
+CLARN,Claremont,City of Cape Town,City of Cape Town,-33.97678,18.46683,no,286,9,12,8,1,4,273
+CLOET,"Cloetesville, Stellenbosch",Stellenbosch,Cape Winelands,-33.92278,18.85583,no,523,11,22,11,0,11,501
+COGMA,Ashton,Langeberg,Cape Winelands,-33.83340,20.04615,no,232,12,20,12,0,8,212
+CONSS,Beaufort West,Beaufort West,Central Karoo,-32.35000,22.58334,no,216,6,7,5,1,2,208
+CONVI,"Conville, George",George,Garden Route,-33.98067,22.47557,no,526,41,47,34,7,13,472
+CRAGS,Plettenberg Bay,Bitou,Garden Route,-33.95111,23.49194,no,121,3,7,1,2,6,112
+CRODH,"Crossroads, Mitchells Plain",City of Cape Town,City of Cape Town,-33.99821,18.59768,no,2059,74,77,57,17,20,1965
+CROS1,"Crossroads, Mitchells Plain",City of Cape Town,City of Cape Town,-34.04859,18.60569,no,899,39,28,22,17,6,854
+CROS2,"Crossroads, Mitchells Plain",City of Cape Town,City of Cape Town,-33.99760,18.61378,no,813,36,43,32,4,11,766
+DALEC,"Klein Drakenstein, Paarl",Drakenstein,Cape Winelands,-33.73810,19.01903,no,92,5,5,4,1,1,86
+DALME,"D'Almeida, Mossel Bay",Mossel Bay,Garden Route,-34.17541,22.11692,no,379,56,72,51,5,21,302
+DALVA,Mbekweni,Drakenstein,Cape Winelands,-33.67370,18.98606,no,656,42,53,33,9,20,594
+DANMO,Dana Bay,Mossel Bay,Garden Route,-34.19916,22.04167,yes,1,0,0,0,0,0,1
+DARLI,Darling,Swartland,West Coast,-33.38333,18.38333,no,198,5,6,4,1,2,191
+DEDOO,De Doorns,Breede Valley,Cape Winelands,-33.48333,19.66666,no,944,29,55,19,10,36,879
+DELDH,"Voorbrug, Cape Town",City of Cape Town,City of Cape Town,-33.97127,18.64249,no,6555,222,199,155,67,44,6289
+DELFT,Delft South,City of Cape Town,City of Cape Town,-33.99192,18.63299,no,2964,91,115,75,16,40,2833
+DEPLS,Delft South,City of Cape Town,City of Cape Town,-33.99192,18.63299,yes,5,0,0,0,0,0,5
+DERUS,De Rust,Oudtshoorn,Garden Route,-33.49804,22.52039,no,152,5,5,5,0,0,147
+DEVON,"Idasvalley, Stellenbosch",Stellenbosch,Cape Winelands,-33.92623,18.86780,no,84,0,3,0,0,3,81
+DEWEC,Worcester,Breede Valley,Cape Winelands,-33.60528,19.51450,no,67,7,3,3,4,0,60
+DIAZV,"Diazville, Saldanha",Saldanha Bay,West Coast,-33.00793,17.92250,no,465,18,19,17,1,2,445
+DIEPR,Diep River,City of Cape Town,City of Cape Town,-34.03387,18.46627,no,153,3,4,2,1,2,148
+DIRKE,Elsiesriver,City of Cape Town,City of Cape Town,-33.91036,18.55039,no,547,42,46,39,3,7,498
+DONPA,"Jamestown, Stellenbosch",Stellenbosch,Cape Winelands,-33.97891,18.84780,no,248,4,5,4,0,1,243
+DORIN,Strandfontein,Matzikama,West Coast,-31.82105,18.23924,no,37,2,2,2,0,0,35
+DRHDH,Wellington,Drakenstein,Cape Winelands,-33.63827,18.99090,no,111,4,7,4,0,3,104
+DRIVA,Mfuleni,City of Cape Town,City of Cape Town,-34.00623,18.68061,no,1590,59,77,42,17,35,1496
+DTTMB,Mbekweni,Drakenstein,Cape Winelands,-33.67370,18.98606,yes,4,0,0,0,0,0,4
+DTTNO,"Site C, Khayelitsha",City of Cape Town,City of Cape Town,-34.04028,18.67778,yes,1,0,0,0,0,0,1
+DUNON,Du Noon,City of Cape Town,City of Cape Town,-33.82285,18.53843,no,2321,90,106,71,19,35,2196
+DURBA,Dubanville,City of Cape Town,City of Cape Town,-33.85323,18.63169,no,1581,41,74,31,10,43,1497
+DURDH,Dubanville,City of Cape Town,City of Cape Town,-33.85323,18.63169,no,336,1,3,1,0,2,333
+DYSSE,Dysselsdorp,Oudtshoorn,Garden Route,-33.57455,22.43909,no,364,23,16,13,10,3,338
+EASTR,"Eastridge, Mitchells Plain",City of Cape Town,City of Cape Town,-34.05381,18.62605,no,1526,68,78,61,7,17,1441
+EBENH,Ebenhaezer,Matzikama,West Coast,-31.58472,18.22611,no,73,8,11,8,0,3,62
+EERSV,"Russel's Rest, Eersteriver",City of Cape Town,City of Cape Town,-34.00390,18.72663,no,104,6,8,6,0,2,96
+ELANB,Elandsbaai,Cederberg,West Coast,-32.31304,18.36037,no,113,5,7,5,0,2,106
+ELIMC,Elim,Cape Agulhas,Overberg,-34.67717,19.90083,no,123,1,1,1,0,0,122
+ELRDH,Elsies River,City of Cape Town,City of Cape Town,-33.92931,18.57532,no,794,16,21,14,2,7,771
+ELSIE,Elsies River,City of Cape Town,City of Cape Town,-33.92931,18.57532,no,1378,56,92,52,4,40,1282
+EMPIN,Khayeltisha,City of Cape Town,City of Cape Town,-34.04597,18.66750,no,138,4,3,2,2,1,133
+EMPIZ,"Zweletenba, Worcester",Breede Valley,Cape Winelands,-33.64504,19.49047,no,365,34,40,22,12,18,313
+EYETH,"Joe Slovo Village, Mossel Bay",Mossel Bay,Garden Route,-34.17139,22.11306,no,401,22,43,21,1,22,357
+FACTR,Kensington,City of Cape Town,City of Cape Town,-33.90926,18.51120,no,518,32,38,28,4,10,476
+FISAN,"Fisanterkraal, Durbanville",City of Cape Town,City of Cape Town,-33.78254,18.71704,no,83,7,6,5,2,1,75
+FISHH,Fish Hoek,City of Cape Town,City of Cape Town,-34.13732,18.42743,no,60,2,2,2,0,0,58
+FRANN,"Franschhoek, Stellenbosch",Stellenbosch,Cape Winelands,-33.89627,19.10266,no,559,25,23,14,11,9,525
+FRANS,NA,Stellenbosch,Cape Winelands,-33.89627,19.10266,no,36,1,2,1,0,1,34
+FRIEM,Friemersheim,Mossel Bay,Garden Route,-33.95528,22.14250,yes,8,1,3,1,0,2,5
+GANHD,"Municipality, Gansbaai",Overstrand,Overberg,-34.57144,19.35373,no,739,25,25,14,11,11,703
+GENAD,Genadendal,Theewaterskloof,Overberg,-34.04022,19.56154,no,376,5,10,4,1,6,365
+GENHD,Genadendal,Theewaterskloof,Overberg,-34.04022,19.56154,yes,1,0,0,0,0,0,1
+GEOHD,NA,George,Garden Route,-33.96083,22.45361,no,132,5,9,4,1,5,122
+GEORG,George,George,Garden Route,-34.01668,22.46034,no,106,8,10,7,1,3,95
+GEORR,Mossel Bay,Mossel Bay,Garden Route,-34.17947,22.13723,no,54,2,5,2,0,3,49
+GOODH,"Ysterplaat, Cape Town",City of Cape Town,City of Cape Town,-33.90749,18.48174,no,292,1,3,1,0,2,289
+GORHD,Gordon's Bay,City of Cape Town,City of Cape Town,-34.15072,18.88333,no,371,11,23,8,3,15,345
+GOUDA,Gouda,Drakenstein,Cape Winelands,-33.29290,19.04498,no,180,15,19,13,2,6,159
+GOWDH,Goodwood,City of Cape Town,City of Cape Town,-33.90892,18.55850,no,225,1,3,1,0,2,222
+GRAAW,Graafwater,Cederberg,West Coast,-32.16105,18.60565,no,255,21,29,20,1,9,225
+GRABO,Grabouw,Theewaterskloof,Overberg,-34.15390,19.00535,no,38,0,0,0,0,0,38
+GRADH,Grassy Park,City of Cape Town,City of Cape Town,-34.04999,18.49779,no,126,3,4,2,1,2,121
+GRAM1,Grabouw,Theewaterskloof,Overberg,-34.15389,19.00535,no,249,4,9,3,1,6,239
+GRAM2,Grabouw,Theewaterskloof,Overberg,-34.15390,19.00535,no,217,4,6,4,0,2,211
+GRAM3,Grabouw,Theewaterskloof,Overberg,-34.15390,19.00535,no,233,6,7,4,2,3,224
+GRASS,Grassy Park,City of Cape Town,City of Cape Town,-34.04941,18.49723,no,165,13,14,13,0,1,151
+GRASY,Grassy Park,City of Cape Town,City of Cape Town,-34.03485,18.50574,no,345,26,35,24,2,11,308
+GRBDH,Grabouw,Theewaterskloof,Overberg,-34.15389,19.00535,no,3132,52,81,35,17,46,3034
+GRBHD,Grabouw,Theewaterskloof,Overberg,-34.15390,19.00535,no,214,9,9,6,3,3,202
+GREDH,Green Point,City of Cape Town,City of Cape Town,-33.90521,18.41816,no,787,32,47,29,3,18,737
+GREEN,Green Point,City of Cape Town,City of Cape Town,-33.90521,18.41816,yes,2,0,0,0,0,0,2
+GREHD,Greyton,Theewaterskloof,Overberg,-34.04592,19.61001,yes,1,0,1,0,0,1,0
+GREYM,NA,Theewaterskloof,Overberg,-34.16417,19.03500,yes,1,0,0,0,0,0,1
+GREYT,Greyton,Theewaterskloof,Overberg,-34.04592,19.61001,no,326,11,11,10,1,1,314
+GROOR,"Kylemore, Stellenbosch",Stellenbosch,Cape Winelands,-33.91667,18.95000,no,244,38,39,36,2,3,203
+GRTHD,Great Brak River,Mossel Bay,Garden Route,-34.03967,22.22257,no,190,19,38,17,2,21,150
+GUGDH,Gugulethu,City of Cape Town,City of Cape Town,-33.98912,18.57238,no,2725,109,119,84,25,35,2581
+GUGUL,Gugulethu,City of Cape Town,City of Cape Town,-33.98735,18.56582,no,2873,160,199,143,17,56,2657
+GUSDH,Strand,City of Cape Town,City of Cape Town,-34.13368,18.85255,no,1985,63,93,45,18,48,1874
+HAARL,Haarlem,George,Garden Route,-33.73405,23.33775,no,142,13,12,10,3,2,127
+HANDH,Hanover Park,City of Cape Town,City of Cape Town,-33.99450,18.52679,no,1215,24,47,20,4,27,1164
+HANNA,Louwville,Saldanha Bay,West Coast,-32.91382,18.00661,no,990,45,49,34,11,15,930
+HANOP,Hanover Park,City of Cape Town,City of Cape Town,-33.99450,18.52679,no,976,39,44,37,2,7,930
+HAPPY,Bonnievale,Langeberg,Cape Winelands,-33.93535,20.07808,no,310,1,4,0,1,4,305
+HARMN,Kraaifontein,City of Cape Town,City of Cape Town,-33.85420,18.70857,no,541,11,15,9,2,6,524
+HARTS,Hartenbos,Mossel Bay,Garden Route,-34.12325,22.11315,yes,16,0,0,0,0,0,16
+HAWST,Hawston,Overstrand,Overberg,-34.38602,19.13327,no,344,7,8,4,3,4,333
+HEIDB,Heidelberg,Hessequa,Garden Route,-34.10222,20.96278,no,162,12,12,10,2,2,148
+HEIDH,Heideveld,City of Cape Town,City of Cape Town,-33.96452,18.55335,no,658,18,24,12,6,12,628
+HEIDV,Heideveld,City of Cape Town,City of Cape Town,-33.96452,18.55335,no,696,38,41,31,7,10,648
+HEMHD,Hermanus,Overstrand,Overberg,-34.41690,19.23717,no,173,1,2,1,0,1,171
+HERBE,Herbertsdale,Mossel Bay,Garden Route,-34.01667,21.76667,no,55,2,4,2,0,2,51
+HEROL,Herold,George,Garden Route,-33.84000,22.44389,no,110,3,7,3,0,4,103
+HEXBE,NA,Drakenstein,Cape Winelands,-33.79944,19.01611,no,99,8,9,8,0,1,90
+HILLR,"Bluedowns, Eerste River",City of Cape Town,City of Cape Town,-34.00359,18.70232,no,47,3,4,3,0,1,43
+HIVCL,Worcester,Breede Valley,Cape Winelands,-33.64275,19.45672,no,85,4,3,2,2,1,80
+HOPEF,Hopefield,Saldanha Bay,West Coast,-33.06380,18.33655,no,68,1,1,1,0,0,67
+HORNL,"Hornlee, Knysna",Knysna,Garden Route,-34.04742,23.09830,no,330,21,28,17,4,11,298
+HOUDH,Hout Bay,City of Cape Town,City of Cape Town,-34.05409,18.34125,no,632,13,17,9,4,8,611
+HOUTM,Hout Bay,City of Cape Town,City of Cape Town,-34.02957,18.35729,no,935,46,47,37,9,10,879
+IDASV,"Idas Valley, Stellenbosch",Stellenbosch,Cape Winelands,-33.92624,18.86781,no,414,8,15,8,0,7,399
+IKHDH,Nomzamo,City of Cape Town,City of Cape Town,-34.11511,18.86197,yes,1,0,0,0,0,0,1
+IKHWE,Nomzamo,City of Cape Town,City of Cape Town,-34.11511,18.86197,no,3406,143,154,102,41,52,3211
+INZDH,Phillipi,City of Cape Town,City of Cape Town,-34.00971,18.57892,no,1961,62,80,52,10,28,1871
+JJDUP,Paarl,Drakenstein,Cape Winelands,-33.72814,18.98139,no,473,52,53,36,16,17,404
+KALBA,"Kalbaskraal, Malmesbury",Swartland,West Coast,-33.57333,18.64722,no,127,20,21,20,0,1,106
+KAYAM,"Kayamandi 10C, Stellenbosch",Stellenbosch,Cape Winelands,-33.91864,18.84642,no,1726,34,44,22,12,22,1670
+KENDH,Kensington,City of Cape Town,City of Cape Town,-33.91147,18.50369,no,124,1,0,0,1,0,123
+KEURH,"Keurhoek, Knysna",Knysna,Garden Route,-33.94528,22.93583,no,142,10,20,9,1,11,121
+KHADH,"Site B, Khayelitsha",City of Cape Town,City of Cape Town,-34.02875,18.66539,no,429,25,22,16,9,6,398
+KLAAR,"Gemeenskapsaal, Klaarstroom",Prince Albert,Central Karoo,-33.32563,22.52867,yes,8,0,0,0,0,0,8
+KLAPM,Klapmuts,Stellenbosch,Cape Winelands,-33.80918,18.86583,no,407,11,10,8,3,2,394
+KLAWE,Klawer,Matzikama,West Coast,-31.77394,18.62573,no,693,76,63,46,30,17,600
+KLEDH,Kleinvlei,City of Cape Town,City of Cape Town,-33.98720,18.71815,no,1760,103,113,96,7,17,1640
+KLEID,"Klein Drakenstein, Paarl",Drakenstein,Cape Winelands,-33.73810,19.01903,no,104,4,5,2,2,3,97
+KLEIM,Kleinmond,Overstrand,Overberg,-34.33977,19.01633,no,453,8,9,5,3,4,441
+KLEIR,Paarl East,Drakenstein,Cape Winelands,-33.72759,18.99793,no,718,77,71,56,21,15,626
+KLIPD,Bitterfontein,Matzikama,West Coast,-31.03611,18.26612,yes,4,0,0,0,0,0,4
+KNYHD,Knysna,Knysna,Garden Route,-34.03745,23.05073,no,78,1,5,0,1,5,72
+KNYSN,Knysna,Knysna,Garden Route,-34.05761,23.06951,yes,13,0,0,0,0,0,13
+KOEKE,Lutzville,Matzikama,West Coast,-31.52583,18.28972,no,141,23,25,21,2,4,114
+KOELE,"Cloetesville, Stellenbosch",Stellenbosch,Cape Winelands,-33.91008,18.85487,no,98,4,6,3,1,3,91
+KORHD,Koringberg,Swartland,West Coast,-33.01947,18.67398,yes,2,1,0,0,1,0,1
+KOUEB,Op die Berg,Witzenberg,Cape Winelands,-33.36783,19.30567,no,190,11,15,8,3,7,172
+KRADH,Kraaifontein,City of Cape Town,City of Cape Town,-33.85391,18.72186,no,2668,39,40,25,14,15,2614
+KRANS,Plettenberg Bay,Bitou,Garden Route,-34.08778,23.29694,no,200,15,6,4,11,2,183
+KUYAK,Khayeltisha,City of Cape Town,City of Cape Town,-34.04597,18.66750,no,2068,132,122,98,34,24,1912
+KWAMN,"Kwa-Mandlenkosi, Beaufort West",Beaufort West,Central Karoo,-32.36806,22.58140,no,173,5,6,2,3,4,164
+KWANK,"Kwanokuthula, Bitou",Bitou,Garden Route,-34.04938,23.32510,no,549,53,59,45,8,14,482
+KYALE,"Khayalethu, Knysna",Knysna,Garden Route,-34.03458,23.10738,no,461,21,28,14,7,14,426
+KYLEM,"Kylemore, Stellenbosch",Stellenbosch,Cape Winelands,-33.91667,18.95000,no,279,7,3,3,4,0,272
+LADDH,Plumstead,City of Cape Town,City of Cape Town,-34.02411,18.46308,no,317,7,5,4,3,1,309
+LADIS,Ladismith,Kannaland,Garden Route,-33.49583,21.27278,no,227,13,21,11,2,10,204
+LAING,Laingsburg,Laingsburg,Central Karoo,-33.19511,20.85165,no,273,7,9,4,3,5,261
+LAINV,"Laingville, St Helena Bay",Saldanha Bay,West Coast,-32.78726,18.05965,no,309,6,5,4,2,1,302
+LALIE,Hopefield,Saldanha Bay,West Coast,-33.06098,18.34112,no,141,4,3,3,1,0,137
+LAMHD,"Lamberts Bay, Cederberg",Cederberg,West Coast,-32.09440,18.30515,no,238,16,15,13,3,2,220
+LANDS,Lansdowne,City of Cape Town,City of Cape Town,-33.99596,18.50466,no,319,11,15,6,5,9,299
+LANGA,Langa,City of Cape Town,City of Cape Town,-33.94398,18.52888,no,4079,207,228,175,32,53,3819
+LANHD,Langebaan,Saldanha Bay,West Coast,-33.08224,18.03629,no,196,7,8,7,0,1,188
+LAVEN,Lavender Hill,City of Cape Town,City of Cape Town,-34.07099,18.48444,no,565,37,47,34,3,13,515
+LAWAA,"Lawaaikamp, George",George,Garden Route,-33.99123,22.47359,no,1131,60,93,58,2,35,1036
+LEEUG,Leeu Gamka,Prince Albert,Central Karoo,-32.76742,21.96772,no,91,4,5,3,1,2,85
+LENTE,"Lenteguer, Mitchells Plain",City of Cape Town,City of Cape Town,-34.03370,18.60853,no,1450,42,67,38,4,29,1379
+LOTDH,Lotus River,City of Cape Town,City of Cape Town,-34.02627,18.50681,no,632,19,18,11,8,7,606
+LOTUR,Lotus River,City of Cape Town,City of Cape Town,-34.03264,18.52377,no,928,47,46,37,10,9,872
+LOUWV,"Louwville, Vredenburg",Saldanha Bay,West Coast,-32.91210,18.00152,no,684,37,45,32,5,13,634
+LUTZV,Lutzville,Matzikama,West Coast,-31.55502,18.34554,no,519,80,86,70,10,16,423
+LUVUY,"Makhaza, Khayelitsha",City of Cape Town,City of Cape Town,-34.05056,18.70932,no,1237,69,70,55,14,15,1153
+MACAS,Macassar,City of Cape Town,City of Cape Town,-34.06114,18.76463,no,1255,36,56,30,6,26,1193
+MACDH,Macassar,City of Cape Town,City of Cape Town,-34.06114,18.76463,no,280,18,19,17,1,2,260
+MAIDH,Maitland,City of Cape Town,City of Cape Town,-33.92204,18.48905,no,231,4,4,3,1,1,226
+MAITL,Maitland,City of Cape Town,City of Cape Town,-33.92198,18.48950,no,310,13,21,12,1,9,288
+MALME,"Webank, Malmesbury",Swartland,West Coast,-33.45131,18.72196,no,251,7,11,5,2,6,238
+MAMDH,Mamre,City of Cape Town,City of Cape Town,-33.51255,18.47723,no,59,3,3,2,1,1,55
+MAMHD,"Webank, Malmesbury",Swartland,West Coast,-33.45131,18.72196,yes,5,0,0,0,0,0,5
+MANEN,Manenberg,City of Cape Town,City of Cape Town,-33.98659,18.55331,no,1533,66,85,62,4,23,1444
+MARIA,Worcester,Breede Valley,Cape Winelands,-33.65316,19.45418,no,1546,65,99,36,29,63,1418
+MASIN,"KTC, Nyanga",City of Cape Town,City of Cape Town,-33.98969,18.57840,no,972,41,42,36,5,6,925
+MASIP,Masiphumelele,City of Cape Town,City of Cape Town,-34.12907,18.37842,no,171,13,6,6,7,0,158
+MATTH,"Makaza, Khayelitsha",City of Cape Town,City of Cape Town,-34.04430,18.70551,no,2103,95,112,73,22,39,1969
+MAYEN,"Makaza, Khayelitsha",City of Cape Town,City of Cape Town,-34.05217,18.70214,no,779,55,54,42,13,12,712
+MBEKW,Mbekweni,Drakenstein,Cape Winelands,-33.67370,18.98606,no,1048,49,74,45,4,29,970
+MCCRO,Wellington,Drakenstein,Cape Winelands,-33.63827,18.99089,no,142,6,8,5,1,3,133
+MCGRE,McGregor,Langeberg,Cape Winelands,-33.94729,19.82875,no,82,0,5,0,0,5,77
+MELKB,Melkbosstrand,City of Cape Town,City of Cape Town,-33.71758,18.44586,no,144,8,11,8,0,3,133
+MERWV,Merweville,Beaufort West,Central Karoo,-32.66666,21.51667,no,54,3,3,1,2,2,49
+MFUDH,Mfuleni,City of Cape Town,City of Cape Town,-34.00623,18.68061,no,1197,34,43,25,9,18,1145
+MFULE,Mfuleni,City of Cape Town,City of Cape Town,-34.00623,18.68061,no,660,18,19,12,6,7,635
+MICDH,"Harare, Khayelitsha",City of Cape Town,City of Cape Town,-34.05227,18.66673,no,4818,166,206,127,39,79,4573
+MITDH,"Eastridge, Mitchell's Plain",City of Cape Town,City of Cape Town,-34.05381,18.62606,no,1852,43,57,36,7,21,1788
+MOLSV,Bitterfontein,Matzikama,West Coast,-31.03611,18.26611,yes,10,1,1,1,0,0,9
+MONTG,Montagu,Langeberg,Cape Winelands,-33.78276,20.12775,no,627,20,33,15,5,18,589
+MOORR,Moorreesburg,Swartland,West Coast,-33.15027,18.66439,no,423,25,45,21,4,24,374
+MOSHD,Mossel Bay,Mossel Bay,Garden Route,-34.18595,22.12992,yes,1,0,0,0,0,0,1
+MOSM4,"D'Almeida, Mossel Bay",Mossel Bay,Garden Route,-34.17540,22.11692,no,37,3,3,2,1,1,33
+MOUNT,Mount Pleasant,Overstrand,Overberg,-34.41517,19.21300,no,282,4,1,1,3,0,278
+MSF,"Site B, Khayelitsha",City of Cape Town,City of Cape Town,-34.02385,18.66580,yes,11,3,2,2,1,0,8
+MUIZE,Muizenberg,City of Cape Town,City of Cape Town,-34.10682,18.46936,no,97,3,3,3,0,0,94
+MURRA,NA,Beaufort West,Central Karoo,-31.96250,23.76917,no,363,10,10,5,5,5,348
+MZAML,"Browns Farm, Phillippi",City of Cape Town,City of Cape Town,-34.00951,18.59078,no,4517,363,402,317,46,85,4069
+NAPIE,Napier,Cape Agulhas,Overberg,-34.47256,19.89167,no,280,0,2,0,0,2,278
+NDULI,"Nduli, Ceres",Witzenberg,Cape Winelands,-33.35639,19.34056,no,503,29,33,12,17,21,453
+NELHO,Nelspoort,Beaufort West,Central Karoo,-32.09745,23.01013,no,33,4,2,2,2,0,29
+NELSR,Nelspoort,Beaufort West,Central Karoo,-32.09745,23.01014,no,38,2,2,2,0,0,36
+NETRE,Bonteheuwell,City of Cape Town,City of Cape Town,-33.94922,18.55989,no,749,29,43,29,0,14,706
+NEWHO,New Horizons,Beaufort West,Central Karoo,-32.05298,23.34338,no,203,18,18,17,1,1,184
+NEWTN,Wellington,Drakenstein,Cape Winelands,-33.67333,19.00056,no,118,27,23,22,5,1,90
+NEWTW,Beaufort West,Beaufort West,Central Karoo,-32.36279,22.57674,no,180,15,20,11,4,9,156
+NIEUD,"Nieuwedrift, Northern Paarl",Drakenstein,Cape Winelands,-33.70413,18.96509,no,179,9,9,5,4,4,166
+NIEUV,"Nieuveldpark, Beaufort West",Beaufort West,Central Karoo,-32.37583,22.56722,no,226,14,16,9,5,7,205
+NKQUB,"Nkqubela, Robertson",Langeberg,Cape Winelands,-33.81740,19.89329,no,288,15,19,12,3,7,266
+NOLDH,"Site C, Khayelitsha",City of Cape Town,City of Cape Town,-34.01581,18.64979,no,571,23,26,19,4,7,541
+NOLUN,"Site C, Khayelitsha",City of Cape Town,City of Cape Town,-34.01581,18.64979,no,5580,273,319,221,52,98,5209
+NOLYC,"Site C, Khayelitsha",City of Cape Town,City of Cape Town,-34.03577,18.66735,no,45,0,2,0,0,2,43
+NORTP,"Northpine, Brackenfell",City of Cape Town,City of Cape Town,-33.87123,18.71117,no,136,7,5,4,3,1,128
+NUWER,Nuwerus,Matzikama,West Coast,-31.14874,18.35104,yes,17,0,0,0,0,0,17
+NYADH,Nyanga,City of Cape Town,City of Cape Town,-33.98841,18.59141,no,981,30,46,26,4,20,931
+NYANG,Nyanga,City of Cape Town,City of Cape Town,-33.99963,18.58766,no,3539,210,209,178,32,31,3298
+OCEAN,Ocean View,City of Cape Town,City of Cape Town,-34.14794,18.35058,no,492,18,40,17,1,23,451
+OCEDH,Ocean View,City of Cape Town,City of Cape Town,-34.14794,18.35058,no,25,1,5,1,0,4,20
+ORCHA,Orchard,Breede Valley,Cape Winelands,-33.48548,19.62460,no,278,13,15,8,5,7,258
+OUDHD,Oudtshoorn,Oudtshoorn,Garden Route,-33.59056,22.20744,no,90,2,1,1,1,0,88
+OUDTS,Oudtshoorn,Oudtshoorn,Garden Route,-33.59095,22.20608,no,189,12,12,5,7,7,170
+OVERH,Worcester,Breede Valley,Cape Winelands,-33.66379,19.54352,no,69,1,3,1,0,2,66
+PACAL,"Pacaltsdorp, George",George,Garden Route,-34.01668,22.46034,no,595,44,70,33,11,37,514
+PAE,Paarl,Drakenstein,Cape Winelands,-33.72342,18.98625,no,947,37,43,24,13,19,891
+PARDH,Parow,City of Cape Town,City of Cape Town,-33.90416,18.58690,no,261,9,11,7,2,4,248
+PARKD,"Parkdene, George",George,Garden Route,-33.99305,22.48420,no,395,18,33,13,5,20,357
+PARKW,Parkwood,City of Cape Town,City of Cape Town,-34.03096,18.49181,no,342,28,41,26,2,15,299
+PAROW,Parow,City of Cape Town,City of Cape Town,-33.90416,18.58690,no,577,38,33,33,5,0,539
+PATES,Paternoster,Saldanha Bay,West Coast,-32.81157,17.88508,no,74,1,1,1,0,0,73
+PATRI,Paarl,Drakenstein,Cape Winelands,-33.73346,18.96602,no,162,10,8,4,6,4,148
+PHILL,Phillipi,City of Cape Town,City of Cape Town,-34.00013,18.53937,no,547,20,26,16,4,10,517
+PHITR,Somerset West,City of Cape Town,City of Cape Town,-34.08174,18.84922,no,172,2,2,2,0,0,170
+PHOLA,Mbekweni,Drakenstein,Cape Winelands,-33.68385,18.99165,yes,12,1,1,1,0,0,11
+PHOLP,Mbekweni,Drakenstein,Cape Winelands,-33.68385,18.99165,no,674,36,43,26,10,17,621
+PHUML,Phillippi East,City of Cape Town,City of Cape Town,-34.00979,18.60716,no,2187,111,116,83,28,33,2043
+PIKET,Piketberg,Bergrivier,West Coast,-32.86500,18.69833,no,918,45,56,40,5,16,857
+PLEHD,Plettenberg Bay,Bitou,Garden Route,-34.05258,23.36339,no,524,53,53,46,7,7,464
+PLETT,Plettenberg Bay,Bitou,Garden Route,-34.05258,23.36339,no,81,6,6,5,1,1,74
+PORTV,Porterville,Bergrivier,West Coast,-33.02234,18.99337,no,393,10,23,10,0,13,370
+PRAHD,Prince Albert,Prince Albert,Central Karoo,-33.21194,22.02361,yes,2,1,1,1,0,0,1
+PRINA,Prince Albert,Prince Albert,Central Karoo,-33.21194,22.02361,no,262,15,21,14,1,7,240
+PRINH,Prince Alfred Hamlet,Witzenberg,Cape Winelands,-33.28988,19.32720,no,616,27,61,15,12,46,543
+PROTE,"Protea Park, Atlantis",City of Cape Town,City of Cape Town,-33.57387,18.49449,no,721,37,49,33,4,16,668
+RAILT,Swellendam,Swellendam,Overberg,-34.03467,20.44500,no,257,16,19,13,3,6,235
+RAVDH,Ravensmead,City of Cape Town,City of Cape Town,-33.92470,18.59674,no,248,4,6,4,0,2,242
+RAVEN,Ravensmead,City of Cape Town,City of Cape Town,-33.92470,18.59674,no,1187,42,50,38,4,12,1133
+RAWSO,Rawsonville,Breede Valley,Cape Winelands,-33.69056,19.31833,no,424,20,19,14,6,5,399
+REEDH,Bellville,City of Cape Town,City of Cape Town,-33.90413,18.63700,no,308,11,10,9,2,1,296
+RETDH,Retreat,City of Cape Town,City of Cape Town,-34.05933,18.48040,no,925,27,43,24,3,19,879
+RETRE,Retreat,City of Cape Town,City of Cape Town,-34.05933,18.48040,no,591,34,50,33,1,17,540
+RFFCL,"Banhoek, Groot Drakenstein",Stellenbosch,Cape Winelands,-33.86583,18.97778,yes,7,2,3,2,0,1,4
+RIEBC,Riebeeck Kasteel,Swartland,West Coast,-33.38405,18.91994,no,153,5,13,5,0,8,140
+RIEBS,Riebeeck Kasteel,Swartland,West Coast,-33.38405,18.91994,yes,1,0,0,0,0,0,1
+RIETI,Rietpoort,Matzikama,West Coast,-30.95000,18.05000,yes,17,1,1,1,0,0,16
+RIVEN,Riverlands,Swartland,West Coast,-33.52556,18.59667,no,35,4,3,3,1,0,31
+RIVER,Riversdale,Hessequa,Garden Route,-34.09317,21.25478,no,510,21,22,15,6,7,482
+RIVHD,Riversdale,Hessequa,Garden Route,-34.09317,21.25478,yes,1,0,0,0,0,0,1
+RIVIE,Riviersonderend,Theewaterskloof,Overberg,-34.14817,19.91416,no,643,8,14,6,2,8,627
+RIVMO,Riversdale,Hessequa,Garden Route,-34.09510,21.25377,no,24,0,1,0,0,1,23
+RIWHD,Riebeeck West,Swartland,West Coast,-33.35208,18.87001,no,145,3,8,3,0,5,137
+ROBDH,Cape Town,City of Cape Town,City of Cape Town,-33.93068,18.42089,no,605,25,30,23,2,7,573
+ROBET,NA,Langeberg,Cape Winelands,-33.80167,19.89133,yes,1,0,0,0,0,0,1
+ROBM1,Robertson,Langeberg,Cape Winelands,-33.80286,19.88245,no,125,3,6,3,0,3,119
+ROBM2,Robertson,Langeberg,Cape Winelands,-33.80287,19.88245,no,139,5,5,3,2,2,132
+ROCKS,"Rocklands, Mitchells Plain",City of Cape Town,City of Cape Town,-34.06477,18.61075,no,434,20,33,17,3,16,398
+ROSEM,"Rosemoor, George",George,Garden Route,-33.97222,22.47806,no,273,26,33,24,2,9,238
+RUSSE,"Russel's Rest, Eersteriver",City of Cape Town,City of Cape Town,-34.00390,18.72663,no,1310,72,80,62,10,18,1220
+RUYDH,Ruyterwacht,City of Cape Town,City of Cape Town,-33.91804,18.55851,no,259,4,5,4,0,1,254
+SALHD,Saldanha,Saldanha Bay,West Coast,-33.00722,17.94417,no,216,15,10,10,5,0,201
+SANDH,Sandhills,Breede Valley,Cape Winelands,-33.51783,19.55883,no,209,11,13,8,3,5,193
+SANDY,Saint Helena Bay,Saldanha Bay,West Coast,-32.74444,18.00611,no,61,0,0,0,0,0,61
+SAREP,Kuilsriver,City of Cape Town,City of Cape Town,-33.93133,18.67284,no,1199,71,92,65,6,27,1101
+SARON,Saron,Drakenstein,Cape Winelands,-33.18359,19.00404,no,316,15,20,14,1,6,295
+SAXON,Atlantis,City of Cape Town,City of Cape Town,-33.55055,18.48876,no,464,43,45,35,8,10,411
+SCODH,Scottsdene,City of Cape Town,City of Cape Town,-33.86426,18.71817,no,199,2,5,1,1,4,193
+SCOTT,Scottsdene,City of Cape Town,City of Cape Town,-33.86611,18.72222,no,1183,59,56,47,12,9,1115
+SEAWI,Seawinds,City of Cape Town,City of Cape Town,-34.07502,18.49025,no,1145,55,82,47,8,35,1055
+SEDGE,Sedgefield,Knysna,Garden Route,-34.01965,22.80853,no,381,19,20,12,7,8,354
+SHATH,Athlone,City of Cape Town,City of Cape Town,-33.96269,18.50164,yes,7,1,1,1,0,0,6
+SHBEL,Belhar,City of Cape Town,City of Cape Town,-33.94486,18.65128,yes,3,0,0,0,0,0,3
+SHMIT,"Eastridge, Mitchell's Plain",City of Cape Town,City of Cape Town,-34.04964,18.62404,yes,13,0,0,0,0,0,13
+SHSAL,Salt River,City of Cape Town,City of Cape Town,-33.93537,18.46098,yes,16,1,1,1,0,0,15
+SHWEL,Salt River,City of Cape Town,City of Cape Town,-33.93537,18.46098,no,45,0,1,0,0,1,44
+SILVR,Silvertown,City of Cape Town,City of Cape Town,-33.96444,18.53393,no,838,25,42,17,8,25,788
+SIMOD,Simondium,Drakenstein,Cape Winelands,-33.83861,18.95639,no,372,20,34,16,4,18,334
+SIRLO,Sir Lowry's Pass,City of Cape Town,City of Cape Town,-34.12059,18.90741,no,483,9,15,7,2,8,466
+SITEB,Khayeltisha,City of Cape Town,City of Cape Town,-34.02385,18.66580,no,1140,43,47,35,8,12,1085
+SITED,"Site B, Khayelitsha",City of Cape Town,City of Cape Town,-34.02385,18.66580,no,3753,220,266,168,52,98,3435
+SKURW,Prince Alfred Hamlet,Witzenberg,Cape Winelands,-33.28988,19.32721,no,91,3,7,2,1,5,83
+SLANG,Slangrivier near Heidelberg,Hessequa,Garden Route,-34.13801,20.85923,no,32,2,2,1,1,1,29
+SLANH,Worcester,Breede Valley,Cape Winelands,-33.62166,19.45472,no,109,7,5,4,3,1,101
+SOMEW,Somerset West,City of Cape Town,City of Cape Town,-34.08582,18.84818,no,607,19,23,12,7,11,577
+SPENC,Salt River,City of Cape Town,City of Cape Town,-33.92864,18.46547,no,272,21,23,18,3,5,246
+STANF,Stanford,Overstrand,Overberg,-34.44059,19.45775,no,393,7,17,7,0,10,376
+STHHD,"Laingville, St Helena Bay",Saldanha Bay,West Coast,-32.78726,18.05965,yes,1,0,0,0,0,0,1
+STILB,Still Bay,Hessequa,Garden Route,-34.36688,21.41736,no,99,10,26,8,2,18,71
+STOFK,NA,Beaufort West,Central Karoo,-32.84417,22.58417,yes,8,0,0,0,0,0,8
+STRAD,"Jamestown, Stellenbosch",Stellenbosch,Cape Winelands,-33.97909,18.84698,yes,13,0,0,0,0,0,13
+STRAN,Strandfontein,City of Cape Town,City of Cape Town,-34.07355,18.55475,no,212,11,16,10,1,6,195
+STRDH,Strand,City of Cape Town,City of Cape Town,-34.11676,18.83046,no,433,11,14,8,3,6,416
+STRUI,Struisbaai,Cape Agulhas,Overberg,-34.78283,20.03350,no,144,0,3,0,0,3,141
+STVIN,Belhar,City of Cape Town,City of Cape Town,-33.94546,18.64867,no,1512,55,66,44,11,22,1435
+SUURR,Suurbraak,Swellendam,Overberg,-34.01666,20.65000,no,167,4,5,3,1,2,161
+SWELL,Swellendam,Swellendam,Overberg,-34.02552,20.44759,no,508,23,41,21,2,20,465
+TAFEL,"Tafelsig, Mitchells Plain",City of Cape Town,City of Cape Town,-34.06342,18.63187,no,1579,79,91,72,7,19,1481
+THEMT,"Thembalethu, George",George,Garden Route,-34.00307,22.49231,no,1897,109,114,68,41,46,1742
+TOEKR,"Toekomsrus, Oudtshoorn",Oudtshoorn,Garden Route,-33.59556,22.24139,no,166,5,4,0,5,4,157
+TOUWR,Touwsriver,Breede Valley,Cape Winelands,-33.34114,20.02953,no,316,12,15,10,2,5,299
+TOUWS,Touwsranten,George,Garden Route,-33.95528,22.62056,no,28,0,1,0,0,1,27
+TOWM2,Khayeltisha,City of Cape Town,City of Cape Town,-34.02722,18.66589,no,1904,99,103,76,23,27,1778
+TULBA,Tulbagh,Witzenberg,Cape Winelands,-33.28568,19.15433,no,404,11,18,8,3,10,383
+TULMO,Tulbagh,Witzenberg,Cape Winelands,-33.28568,19.15433,yes,3,0,0,0,0,0,3
+UBUNK,Khayelitsha Site B,City of Cape Town,City of Cape Town,-34.02385,18.66580,no,350,27,31,21,6,10,313
+UITSI,Uitsig,City of Cape Town,City of Cape Town,-33.93546,18.59827,no,942,41,58,39,2,19,882
+UNION,Uniondale,George,Garden Route,-33.66278,23.11306,no,146,19,15,14,5,1,126
+VALHA,Valhalla Park,City of Cape Town,City of Cape Town,-33.95339,18.57242,no,706,25,32,23,2,9,672
+VANDH,"Bonteheuwell, Athlone",City of Cape Town,City of Cape Town,-33.94891,18.54569,no,2726,60,79,49,11,30,2636
+VANRH,Van Rhynsdorp,Matzikama,West Coast,-31.60250,18.75111,no,177,14,13,12,2,1,162
+VANWD,Van Wyksdorp,Kannaland,Garden Route,-33.74389,21.46611,no,53,0,0,0,0,0,53
+VELHD,Veldrif,Bergrivier,West Coast,-32.77389,18.16556,no,354,4,8,3,1,5,345
+VICTS,Stellenbosch,Stellenbosch,Cape Winelands,-33.93460,18.86112,no,197,4,3,2,2,1,192
+VIDHD,Villiersdorp,Theewaterskloof,Overberg,-33.98991,19.28222,yes,2,0,0,0,0,0,2
+VILLD,Villiersdorp,Theewaterskloof,Overberg,-33.98991,19.28222,no,547,16,25,10,6,15,516
+VRBHD,Vredenburg,Saldanha Bay,West Coast,-32.90611,17.99265,no,156,5,4,3,2,1,150
+VRDHD,Vredendal,Matzikama,West Coast,-31.66508,18.50422,no,265,35,31,27,8,4,226
+VREDD,Vredendal,Matzikama,West Coast,-31.67385,18.50167,no,425,47,37,31,16,6,372
+VREDN,Vredendal,Matzikama,West Coast,-31.66308,18.50929,no,832,101,97,86,15,11,720
+VUYAN,Gugulethu,City of Cape Town,City of Cape Town,-33.97312,18.57050,no,1697,106,113,90,16,23,1568
+WAENH,Waenhuiskrans,Cape Agulhas,Overberg,-34.66929,20.23087,no,69,1,0,0,1,0,68
+WALLA,"Wallecedene, Kraaifontein",City of Cape Town,City of Cape Town,-33.86521,18.72639,no,3030,146,147,89,57,58,2826
+WARMB,Ceres,Witzenberg,Cape Winelands,-33.35592,19.34277,no,48,3,3,1,2,2,43
+WELLI,Wellington,Drakenstein,Cape Winelands,-33.63827,18.99090,no,638,26,31,19,7,12,600
+WELTV,"Weltevreden Vally, Mitchells Plain",City of Cape Town,City of Cape Town,-34.01692,18.58385,no,2397,107,130,90,17,40,2250
+WESBA,"Wesbank, Malmesbury",Swartland,West Coast,-33.46278,18.71167,no,1820,172,177,141,31,36,1612
+WESBN,"Wesbank, Malmesbury",Swartland,West Coast,-33.46278,18.71167,no,305,15,22,11,4,11,279
+WESTD,"Westridge, Mitchells Plain",City of Cape Town,City of Cape Town,-34.04990,18.60728,no,408,17,24,15,2,9,382
+WESTK,"Wesbank, Malmesbury",Swartland,West Coast,-33.46278,18.71167,no,208,15,19,12,3,7,186
+WESTL,Westlake,City of Cape Town,City of Cape Town,-34.07858,18.43991,no,227,10,12,10,0,2,215
+WETHD,Wellington,Drakenstein,Cape Winelands,-33.63827,18.99089,no,62,2,3,2,0,1,59
+WILLA,Villiersdorp,Theewaterskloof,Overberg,-33.98991,19.28222,no,697,46,50,34,12,16,635
+WINDM,"Windmeul, Agter Paarl",Drakenstein,Cape Winelands,-33.67083,18.90556,no,207,11,16,8,3,8,188
+WITLO,Knysna,Knysna,Garden Route,-34.02889,23.06028,no,291,12,23,11,1,12,267
+WOLSE,"Montana, Wolseley",Witzenberg,Cape Winelands,-33.42194,19.20250,no,430,39,47,32,7,15,376
+WOODH,Woodstock,City of Cape Town,City of Cape Town,-33.93278,18.44943,no,1013,32,38,29,3,9,972
+WORHD,Worcester,Breede Valley,Cape Winelands,-33.64458,19.46098,yes,12,0,1,0,0,1,11
+WUPPE,Wupperthal,Cederberg,West Coast,-32.27444,19.21861,yes,18,0,0,0,0,0,18
+WYNBE,Wynberg,City of Cape Town,City of Cape Town,-34.00465,18.47006,no,387,24,29,19,5,10,353
+ZAKHE,Khayelitsha,City of Cape Town,City of Cape Town,-34.04229,18.65794,no,1170,85,95,73,12,22,1063
+ZOARC,Zoar,Kannaland,Garden Route,-33.48667,21.46500,no,117,15,10,10,5,0,102
+ZOLAN,Ashton,Langeberg,Cape Winelands,-33.83716,20.08765,no,332,11,11,6,5,5,316
+ZWELH,"Zwelihle, Hermanus",Overstrand,Overberg,-34.43100,19.21333,no,1342,23,33,16,7,17,1302

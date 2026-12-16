@@ -1,0 +1,30 @@
+age_group,sex,total_tested,rif_resistant,inh_resistant,mdr
+0-14,Female,2737,64,78,51
+0-14,Male,2172,54,56,39
+0-14,Not recorded,224,3,6,3
+15-24,Female,17387,814,954,660
+15-24,Male,15087,672,736,556
+15-24,Intersex / indeterminate (I),1,0,0,0
+15-24,Not recorded,1323,47,52,36
+25-34,Female,27683,1474,1636,1123
+25-34,Male,31824,1479,1805,1154
+25-34,Intersex / indeterminate (I),5,1,0,0
+25-34,Not recorded,2092,88,106,69
+35-44,Female,19944,958,1165,746
+35-44,Male,32503,1632,1978,1286
+35-44,Intersex / indeterminate (I),2,0,0,0
+35-44,Not recorded,1754,63,86,51
+45-54,Female,10914,412,538,335
+45-54,Male,20312,941,1194,757
+45-54,Intersex / indeterminate (I),2,0,0,0
+45-54,Not recorded,1067,36,47,32
+55-64,Female,4073,137,166,111
+55-64,Male,7638,290,357,230
+55-64,Not recorded,398,13,15,10
+65+,Female,1921,44,71,38
+65+,Male,2449,72,105,60
+65+,Not recorded,152,6,8,5
+Not recorded,Female,6119,345,377,296
+Not recorded,Male,8581,458,525,383
+Not recorded,Intersex / indeterminate (I),3,0,0,0
+Not recorded,Not recorded,4381,215,208,169

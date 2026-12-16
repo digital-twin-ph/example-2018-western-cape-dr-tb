@@ -1,0 +1,27 @@
+Western Cape Drug-Resistant Tuberculosis (2008–2013) — Fieldwork Worked Example
+Copyright 2026 Fieldwork Contributors
+
+THIRD-PARTY DATA & ATTRIBUTION NOTICES
+
+1. McIntosh et al. (2018) Western Cape Laboratory Surveillance Dataset
+   Paper: McIntosh AI, Jenkins HE, Horsburgh CR, Jones HE, Zunza M, Seddon JA,
+          Schaaf HS, Hesseling AC, White LF. "Using routinely collected laboratory
+          data to identify high rifampicin-resistant tuberculosis burden communities
+          in the Western Cape Province, South Africa: A retrospective spatiotemporal
+          analysis." PLoS Medicine 2018;15(8):e1002638.
+          DOI: 10.1371/journal.pmed.1002638 (CC BY 4.0)
+   Data:  Dryad Digital Repository, DOI: 10.5061/dryad.34hp52d (CC0 1.0 Universal)
+   Derived lossless aggregate tables in data/*.csv preserve exact source counts
+   without patient-identifying records.
+
+2. South Africa Local Municipality Boundaries (ZAF/ADM3, 2020)
+   Source: OCHA ROSEA and South African Municipal Demarcation Board via
+           geoBoundaries gbOpen snapshot 1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc.
+   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO).
+   Filtered to the 25 local municipalities of Western Cape Province in
+   geo/western-cape-25-subdistricts.geojson.
+
+3. Repository Scripts & Documentation
+   scripts/ are licensed under the Apache License, Version 2.0.
+   Narrative prose, manual.json, and notes/*.png conceptual diagrams are licensed
+   under Creative Commons Attribution 4.0 International (CC BY 4.0).

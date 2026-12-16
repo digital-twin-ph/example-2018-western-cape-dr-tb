@@ -1,0 +1,100 @@
+{
+  "schema": "fieldwork/example-provenance/1",
+  "retrieved": "2026-12-09",
+  "prepared": "2026-12-16",
+  "title": "Drug-Resistant Tuberculosis in the Western Cape, South Africa (2008\u20132013)",
+  "source": "https://datadryad.org/dataset/doi:10.5061/dryad.34hp52d",
+  "publisher": "PLoS Medicine (PMC6103505), Dryad (doi:10.5061/dryad.34hp52d), and geoBoundaries (gbOpen ZAF/ADM3)",
+  "doi": "10.1371/journal.pmed.1002638",
+  "data_doi": "10.5061/dryad.34hp52d",
+  "authors": [
+    "McIntosh, Avery I.",
+    "Jenkins, Helen E.",
+    "Horsburgh, C. Robert",
+    "Jones, Hayley E.",
+    "Zunza, Moleen",
+    "Seddon, James A.",
+    "Schaaf, H. Simon",
+    "Hesseling, Anneke C.",
+    "White, Laura F.",
+    "and collaborators"
+  ],
+  "archives": [
+    {
+      "file": "geospatial_tb_south_africa_tab-delim.txt",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.34hp52d",
+      "bytes": 13602294,
+      "sha256": "40a85f100747f45351391d22ee071b145130d48c4192f80d2472bb6fb57b9fcf",
+      "licence": "CC0-1.0"
+    },
+    {
+      "file": "geoBoundaries-ZAF-ADM3_simplified.geojson",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ZAF/ADM3/geoBoundaries-ZAF-ADM3_simplified.geojson",
+      "bytes": 2740894,
+      "sha256": "62a5fc98836b1b810863eede91860b57692803456e50c11cf478d0dce074febe",
+      "licence": "CC-BY-3.0-IGO"
+    },
+    {
+      "file": "S3_Text.docx",
+      "url": "https://journals.plos.org/plosmedicine/article/file?type=supplementary&id=10.1371/journal.pmed.1002638.s004",
+      "bytes": 14552,
+      "sha256": "3a86b46b0a0182e0abb9a9e2faabd7edfb6711e6380422aa548a8edbcd056736",
+      "licence": "CC-BY-4.0"
+    }
+  ],
+  "licence": {
+    "stated": "CC0-1.0 for laboratory surveillance data derived from McIntosh et al. 2018 (Dryad doi:10.5061/dryad.34hp52d); CC-BY-4.0 for accompanying methods/S3 Text and diagrams; CC-BY-3.0-IGO for South Africa ADM3 local municipality boundaries (OCHA ROSEA / South African Municipal Demarcation Board via geoBoundaries); Apache-2.0 for scripts/.",
+    "note": "Zero patient-identifying records are bundled: all 222,748 Dryad rows are aggregated losslessly to clinic-by-year, subdistrict, annual phenotype, and age-by-sex counts. No GADM non-commercial polygons and no CC-BY-NC-SA WHO PDF tables are redistributed."
+  },
+  "derivation": "Deterministic build via scripts/prepare.py from Dryad geospatial_tb_south_africa_tab-delim.txt (222,748 rows, 597 unique clinic coordinates, 397 location codes) and geoBoundaries ZAF ADM3 snapshot 1c423398 filtered to the 25 Western Cape local municipalities (City of Cape Town + 24 municipalities across 6 districts). Every clinic coordinate (597/597) and every laboratory record (222,748/222,748) fell cleanly inside one of the 25 municipalities. Upstream count gaps preserved and reported without fabrication: McIntosh abstract reports 10,255 RIF-resistant people of 222,735; Table 1 reports 10,762 resistant episodes of 231,844; Dryad holds 10,318 rows with RIF.test = 1 of 222,748 (including 48 location codes with < 20 rows, flagged in small_clinic_under_20 = yes). Approximately half of confirmed TB cases lacked confirmatory LPA/culture DST and were coded 0, making resistance percentages lower bounds; 2013 is a half-year.",
+  "files": [
+    {
+      "file": "data/western-cape-clinic-years.csv",
+      "bytes": 202262,
+      "sha256": "bbd6fc26f3e59b09b1d3f4e5c98066a93902c2a95b30341c8f9122e57aaf64b8",
+      "rows": 2097
+    },
+    {
+      "file": "data/western-cape-clinics.csv",
+      "bytes": 36142,
+      "sha256": "d2afbfb482293507f86484ee9b7b433e7e19bb1fe6e12bcfc3bd3bd6bd83d5a0",
+      "rows": 397
+    },
+    {
+      "file": "data/western-cape-subdistricts.csv",
+      "bytes": 1450,
+      "sha256": "d619f93d3bd3ee6d4f563f4aed58cd1b9317f47ab2d25af9fa07fc79ba89fdec",
+      "rows": 25
+    },
+    {
+      "file": "data/western-cape-annual-phenotypes.csv",
+      "bytes": 1223,
+      "sha256": "2140cf4256eabc5e05ceae29be9f2562f35db512e690fffbecc9f7c9a08b64de",
+      "rows": 24
+    },
+    {
+      "file": "data/western-cape-annual-totals.csv",
+      "bytes": 356,
+      "sha256": "ce6532b16d3b8c748e290952421fb20627ba11be895dfe9deb9e3ab2d022b0bf",
+      "rows": 6
+    },
+    {
+      "file": "data/western-cape-demographics.csv",
+      "bytes": 1024,
+      "sha256": "013ea385821d24fff44a1d4305ccbee284d7cce021de21e6b9b7f3387e936c23",
+      "rows": 29
+    },
+    {
+      "file": "geo/western-cape-25-subdistricts.geojson",
+      "bytes": 146240,
+      "sha256": "de7fe4b5ac0cb15f23557eafd7a957b198436975df79c7a2b51586ae9725f92e",
+      "features": 25
+    },
+    {
+      "file": "geo/boundary-name-map.csv",
+      "bytes": 2490,
+      "sha256": "697b66fe2d53d7bbeaa847c286e05169240bc08bf2e8bbc6b27d4aa26bcdc9b8",
+      "rows": 25
+    }
+  ]
+}
