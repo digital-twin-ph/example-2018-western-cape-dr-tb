@@ -1,0 +1,449 @@
+ena_sample,lineage,sublineage,rif_dst,rif_mic,inh_dst,inh_mic,lev_dst,rpob_mutations,rpob_outside_rrdr,katg_mutations,inha_promoter_mutations,gyra_mutations,dr_phenotype,isolates,rif_r_num,rif_tested_num,mdr_num
+ERS6421623,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421622,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422196,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422197,Lineage 4,lineage4.1.2.1,S,0.12,S,<=0.025,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421624,Lineage 4,lineage4.1.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421625,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421486,Lineage 4,lineage4.10,S,0.12,S,<=0.025,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422198,Lineage 2,lineage2.2.6,S,0.06,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421487,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421739,Lineage 4,lineage4.1.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421790,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421488,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421626,Mixed,lineage2.2.6/lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421489,Lineage 4,lineage4.3.3,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421717,Lineage 2,lineage2.2.7,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421627,Lineage 4,lineage4.3.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421628,Lineage 2,lineage2.2,S,0.06,R,6.4,S,None,None,S315T,None,S95T,INH-monoresistant,1,0,1,0
+ERS6422199,Lineage 2,lineage2.2,R,>8,R,1.6,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421684,Lineage 2,lineage2.2.3,S,0.06,S,0.05,R,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421702,Lineage 2,lineage2.2,R,>8,R,1.6,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421629,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421630,Lineage 4,lineage4.1.1.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421791,Lineage 2,lineage2.2.6,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421522,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421631,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421665,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421632,Mixed,lineage2.2/lineage4.4.1.1,R,8.0,S,0.05,NA,None,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421633,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421490,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421706,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421703,Lineage 2,lineage2.2.6,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421491,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421635,Lineage 4,lineage4.3.3,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421634,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421773,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421636,Lineage 2,lineage2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421666,Lineage 2,lineage2.2,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421492,Lineage 4,lineage4.3.2.1,R,8.0,S,0.05,R,None,V170F,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421719,Lineage 4,lineage4.3.2.1,R,8.0,S,<=0.025,S,None,V170F,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421667,Lineage 2,lineage2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421707,Lineage 2,lineage2.2,S,0.06,R,0.2,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421720,Lineage 2,lineage2.2,R,>8,R,0.4,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421493,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421748,Lineage 4,lineage4.3.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421822,Lineage 2,lineage2.2.7,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421740,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421676,Lineage 2,lineage2.2,R,1.0,S,0.05,S,L452P,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421495,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421494,Lineage 2,lineage2.2,S,0.06,R,0.4,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421668,Lineage 2,lineage2.2,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421669,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421670,Lineage 4,lineage4.3.2.1,S,0.12,NA,NA,NA,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421677,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421496,Lineage 2,lineage2.2,R,>8,R,1.6,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421497,Lineage 4,lineage4.1.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421671,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421775,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421498,Lineage 2,lineage2.2,R,>8,S,0.1,R,S450L,None,None,-15C>T,"A90V, S95T",RIF-monoresistant,1,1,1,0
+ERS6421672,Lineage 4,lineage4.1.1.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421499,Lineage 4,lineage4.3.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421776,Lineage 4,lineage4.3.2,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421674,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421673,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421500,Lineage 4,lineage4.3.4.2,S,0.06,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421682,Lineage 4,lineage4.4.1.1,R,>8,S,<=0.025,S,H445D,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421675,Lineage 2,lineage2.2,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421691,Lineage 4,lineage4.1.2.1,S,0.12,NA,NA,NA,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421793,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421501,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421502,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421678,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421692,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421503,Lineage 2,lineage2.2.7,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421693,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421504,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421721,Lineage 2,lineage2.2.7,S,0.06,R,0.2,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421795,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421810,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421505,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421741,Lineage 4,lineage4.10,S,0.5,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421694,Lineage 2,lineage2.2.4,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421742,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421750,Lineage 2,lineage2.2.6,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421777,Lineage 4,lineage4.3.2.1,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421506,Lineage 4,lineage4.1.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421507,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421508,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421801,Lineage 4,lineage4.1.2,R,8.0,S,0.05,S,S450L,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421695,Lineage 4,lineage4.3.3,S,0.25,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421696,Mixed,lineage3/lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421679,Lineage 2,lineage2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421509,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421708,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421697,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421510,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421722,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421511,Lineage 4,lineage4.1.2.1,R,8.0,S,0.05,S,S450L,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421680,Lineage 4,lineage4.1.2.1,R,>8,S,0.05,S,S450L,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421709,Lineage 3,lineage3,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421513,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421699,Lineage 4,lineage4.3.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421698,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421710,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421749,Lineage 2,lineage2.2,R,>8,R,0.2,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421723,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421514,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421724,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421743,Lineage 2,lineage2.2.1,R,>8,R,3.2,S,S450L,None,S315T,None,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421515,Lineage 4,lineage4.2.2,NA,NA,S,0.05,NA,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6421683,Lineage 2,lineage2.2.6,R,>8,S,0.05,S,None,None,None,-15C>T,S95T,RIF-monoresistant,1,1,1,0
+ERS6421524,Lineage 4,lineage4.1.1.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421711,Lineage 2,lineage2.2.7,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421725,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421516,Lineage 4,lineage4.4.1.1,S,0.25,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421517,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421744,Lineage 4,lineage4.4.1.1,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421823,Lineage 4,lineage4.1.1.3,S,0.25,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421518,Lineage 4,lineage4.1.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421751,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421802,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421811,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421752,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421519,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421753,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421520,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421525,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421755,Lineage 2,lineage2.2.7,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421803,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421526,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421527,Lineage 4,lineage4.3.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421756,Lineage 4,lineage4.3.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421757,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421528,Lineage 4,lineage4.4.1.1,R,4.0,S,0.05,NA,D435F,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421758,Lineage 4,lineage4.1.1,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421529,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421745,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421812,Lineage 4,lineage4.4.1.1,S,0.25,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421813,Lineage 2,lineage2.2,S,0.12,R,0.2,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421726,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421530,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421558,Lineage 4,lineage4.4.1.1,R,4.0,S,0.05,S,D435F,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421531,Lineage 4,lineage4.1.1.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421727,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421561,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421533,Lineage 4,lineage4.3.4.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421532,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421686,Lineage 4,lineage4.10,S,0.5,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421562,Lineage 4,lineage4.10,NA,NA,S,0.05,NA,None,None,None,None,None,Incomplete DST,1,0,0,0
+ERS6421560,Lineage 4,lineage4.4.1.1,R,4.0,S,0.05,S,D435F,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421559,Lineage 4,lineage4.4.1.1,R,4.0,S,0.05,S,D435F,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421712,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421770,Lineage 4,lineage4.3.3,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421805,Lineage 4,lineage4.6.2.2,S,0.25,R,0.2,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421728,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421713,Lineage 2,lineage2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421534,Lineage 2,lineage2.2.6,R,>8,S,<=0.025,S,H445Y,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421535,Lineage 4,lineage4.10,S,0.5,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421563,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421729,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421798,Lineage 2,lineage2.2,R,>8,R,0.2,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421637,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421537,Lineage 4,lineage4.1.1.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421554,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421536,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421714,Lineage 4,lineage4.1.1.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421796,Lineage 2,lineage2.2,S,0.25,R,0.2,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421540,Lineage 2,lineage2.2,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421539,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421538,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421730,Lineage 2,lineage2.2,S,0.06,R,0.4,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421715,Lineage 4,lineage4.3.2.1,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421806,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421579,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421555,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421556,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421641,Lineage 4,lineage4.1.1.3,S,0.06,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422201,Lineage 4,lineage4.1.1.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422200,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,V319I,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421690,Lineage 2,lineage2.2.6,R,>8,S,<=0.025,S,H445Y,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421731,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421541,Lineage 2,lineage2.2,S,0.06,S,<=0.025,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421542,Lineage 4,lineage4.1.1.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421716,Lineage 4,lineage4.1.1.3,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421557,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421543,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421732,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422202,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421799,Lineage 4,lineage4.1.1.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421733,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421734,Lineage 4,lineage4.1.1.1,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421735,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422125,Lineage 2,lineage2.2.1,R,8.0,R,>12.8,R,D435V,None,S315T,-17G>T,"A90V, S95T",MDR (RIF+INH),1,1,1,1
+ERS6421544,Lineage 4,lineage4.1.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422203,Lineage 2,lineage2.2.7,S,0.06,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421638,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421546,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421800,Lineage 2,lineage2.2,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421797,Lineage 2,lineage2.2.1,R,8.0,R,12.8,R,D435V,None,S315T,-17G>T,"A90V, S95T",MDR (RIF+INH),1,1,1,1
+ERS6421681,Lineage 2,lineage2.2.6,R,>8,S,0.1,S,H445Y,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421545,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421548,Lineage 4,lineage4.4.1.1,S,0.06,R,6.4,S,None,None,S315T,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421547,Lineage 2,lineage2.2.6,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421737,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421736,Lineage 4,lineage4.4.1.1,S,0.25,R,6.4,S,None,None,S315T,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421549,Lineage 2,lineage2.2.6,S,0.06,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421639,Lineage 2,lineage2.2.6,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421564,Lineage 4,lineage4.1.2,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421578,Lineage 4,lineage4.3.2.1,S,0.12,R,0.2,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421550,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421759,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421551,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421640,Lineage 4,lineage4.3.4.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421760,Lineage 2,lineage2.2,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421552,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421778,Lineage 4,lineage4.3.4.2,S,0.06,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421769,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421815,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421814,Lineage 2,lineage2.2,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421779,Lineage 2,lineage2.2,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421780,Lineage 4,lineage4.3.4.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421761,Lineage 4,lineage4.2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421747,Lineage 4,lineage4.3.4.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421818,Lineage 4,lineage4.2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421746,Lineage 4,lineage4.3.4.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421816,Lineage 4,lineage4.3.4.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421781,Lineage 4,lineage4.3.4.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421817,Lineage 4,lineage4.3.4.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421762,Lineage 4,lineage4.1.2.1,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421764,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421763,Lineage 4,lineage4.10,S,0.06,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421767,Lineage 2,lineage2.2.7,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422151,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421766,Lineage 4,lineage4.10,S,0.25,S,<=0.025,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421765,Lineage 4,lineage4.10,S,0.25,S,<=0.025,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421807,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422152,Lineage 4,lineage4.3.2,S,0.25,R,0.2,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421768,Lineage 4,lineage4.3.2,S,0.5,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421782,Lineage 4,lineage4.10,S,0.5,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422153,Lineage 4,lineage4.3.2,S,0.5,R,1.6,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421783,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422154,Lineage 4,lineage4.3.2,S,0.5,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421784,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421786,Lineage 4,lineage4.4.1.1,S,0.25,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421785,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421819,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422155,Lineage 4,lineage4.4.1.1,S,0.25,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421820,Lineage 4,lineage4.4.1.1,S,0.25,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422156,Lineage 4,lineage4.4.1.1,S,0.25,S,0.05,S,L452P,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421821,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422159,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422157,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422158,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422160,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422161,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422205,Lineage 4,lineage4.1.1.3,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422206,Lineage 4,lineage4.1.1.3,NA,NA,S,<=0.025,NA,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6422204,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422165,Lineage 4,lineage4.1.1.1,S,0.12,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6422162,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422163,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422124,Lineage 4,lineage4.1.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422164,Lineage 4,lineage4.3.2.1,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422166,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421700,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422169,Lineage 2,lineage2.2.7,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422167,Lineage 2,lineage2.2.7,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422168,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422170,Lineage 2,lineage2.2.7,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422207,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421701,Lineage 3,lineage3,S,0.5,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6422210,Lineage 3,lineage3,S,0.5,R,0.4,R,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6422209,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422211,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422212,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421825,Lineage 3,lineage3,S,0.25,R,0.2,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6422171,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422213,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422214,Lineage 2,lineage2.2.6,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422215,Lineage 2,lineage2.2,NA,NA,S,<=0.025,S,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6422216,Lineage 2,lineage2.2,S,0.06,S,<=0.025,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422217,Lineage 2,lineage2.2,S,0.06,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421523,Lineage 4,lineage4.1.1.1,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422208,Lineage 2,lineage2.2.7,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422126,Lineage 2,lineage2.2.1,R,>8,R,>12.8,R,S450L,None,S315T,-15C>T,"D94G, S95T",MDR (RIF+INH),1,1,1,1
+ERS6422127,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421553,Lineage 2,lineage2.2.6,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422128,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422129,Lineage 2,lineage2.2.7,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422130,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422131,Lineage 4,lineage4.1.2.1,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422132,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422133,Lineage 4,lineage4.1.2,S,0.5,S,0.05,R,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422134,Lineage 2,lineage2.2.1,R,1.0,R,6.4,S,D435V,None,S315T,-17G>T,"S91P, S95T",MDR (RIF+INH),1,1,1,1
+ERS6422135,Lineage 4,lineage4.10,S,0.06,S,<=0.025,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422136,Lineage 2,lineage2.2,S,0.06,R,0.4,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6422137,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421580,Lineage 2,lineage2.2.6,S,0.12,R,0.2,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6422138,Lineage 3,lineage3,R,8.0,S,0.05,S,D435Y,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6422140,Lineage 4,lineage4.4.1.1,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422139,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421581,Lineage 2,lineage2.2.1,R,>8,R,3.2,R,H445R,None,S315T,None,S95T,MDR (RIF+INH),1,1,1,1
+ERS6422142,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422141,Lineage 4,lineage4.1.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422143,Lineage 4,lineage4.3.2.1,S,<=0.03,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422144,Lineage 4,lineage4.3.2.1,S,0.5,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421565,Lineage 4,lineage4.4.1.1,S,0.25,S,0.05,R,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421566,Lineage 4,lineage4.3.2.1,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422145,Lineage 2,lineage2.2.6,S,0.06,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422172,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422146,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422173,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422174,Lineage 4,lineage4.3.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422175,Lineage 4,lineage4.4.1.1,S,0.5,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421521,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421568,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421567,Lineage 4,lineage4.3.2.1,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422176,Lineage 4,lineage4.4.1.1,R,8.0,S,0.1,S,D435F,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421569,Lineage 4,lineage4.4.1.1,R,8.0,S,0.05,S,D435F,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6422147,Lineage 2,lineage2.2.6,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421582,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421829,Lineage 2,lineage2.2.6,R,>8,S,<=0.025,S,H445Y,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421583,Lineage 2,lineage2.2.6,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421584,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421787,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421586,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422218,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421570,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422148,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421587,Lineage 2,lineage2.2.6,NA,NA,NA,NA,NA,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6422149,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422150,Lineage 4,lineage4.3.2.1,S,0.12,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421572,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421588,Mixed,lineage2.2.6/lineage4.3.2.1,NA,NA,S,0.05,S,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6421589,Lineage 4,lineage4.1.1.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421571,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421590,Lineage 4,lineage4.3.2.1,R,>8,R,3.2,NA,S450L,None,S315T,None,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421591,Lineage 4,lineage4.3.2.1,S,0.12,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421592,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421688,Lineage 1,lineage1.2.2,S,0.5,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421771,Lineage 4,lineage4.3.2.1,S,<=0.03,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421593,Lineage 4,lineage4.1.1,NA,NA,R,0.4,S,None,None,None,-15C>T,S95T,Incomplete DST,1,0,0,0
+ERS6422177,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422178,Lineage 2,lineage2.2.6,R,>8,S,<=0.025,S,H445D,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421788,Lineage 2,lineage2.2.6,R,>8,S,<=0.025,S,H445D,None,None,None,S95T,RIF-monoresistant,1,1,1,0
+ERS6421573,Mixed,lineage4.1.1.3/lineage4.3.4.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422179,Lineage 4,lineage4.1.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421808,Lineage 4,lineage4.10,S,0.06,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421574,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421576,Lineage 2,lineage2.2.7,S,0.25,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421772,Lineage 4,lineage4.3.2.1,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421594,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421577,Lineage 4,lineage4.4.1.1,S,0.25,R,0.2,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6422180,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421595,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422181,Lineage 4,lineage4.1.1.3,S,0.12,R,0.4,S,None,None,None,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421657,Lineage 4,lineage4.1.1.3,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421479,Lineage 2,lineage2.2,S,0.06,S,0.05,NA,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421480,Lineage 2,lineage2.2,S,<=0.03,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422182,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421481,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422183,Lineage 2,lineage2.2.7,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421596,Lineage 4,lineage4.1.1.3,R,>8,R,3.2,S,S450L,None,S315T,None,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421685,Lineage 2,lineage2.2.6,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422184,Lineage 4,lineage4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421482,Lineage 4,lineage4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421597,Lineage 2,lineage2.2.7,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422185,Lineage 4,lineage4.3.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422186,Lineage 4,lineage4.3.2,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421599,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421600,Lineage 2,lineage2.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421601,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421598,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421602,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421604,Lineage 4,lineage4.3.3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421603,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421605,Lineage 4,lineage4.1.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421606,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421794,Lineage 4,lineage4.1.2.1,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421607,Lineage 4,lineage4.1.2,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421789,Lineage 2,lineage2.2,R,>8,R,0.2,S,S450L,None,None,-15C>T,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421608,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421609,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421718,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422187,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421610,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422188,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421611,Lineage 4,lineage4.3.2.1,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421809,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421612,Lineage 4,lineage4.1.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422189,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421613,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421614,Lineage 2,lineage2.2.6,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422190,Lineage 4,lineage4.3.2.1,S,0.06,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421615,Lineage 4,lineage4.3.2.1,S,0.25,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422191,Lineage 4,lineage4.3.4.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422192,Lineage 4,lineage4.1.1.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421616,Lineage 2,lineage2.2.4,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421617,Lineage 2,lineage2.2,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422193,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421618,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422221,Lineage 3,lineage3,R,1.0,R,0.4,R,None,None,None,None,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421643,Lineage 4,lineage4.2.2,S,0.12,S,0.05,R,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421792,Lineage 3,lineage3,S,0.5,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422220,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422219,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421644,Lineage 4,lineage4.1.1.3,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421646,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421645,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422222,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421647,Lineage 2,lineage2.2,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421642,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422223,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422224,Lineage 4,lineage4.3.3,NA,NA,S,0.05,S,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6421648,Lineage 4,lineage4.3.3,S,<=0.03,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422225,Lineage 4,lineage4.1.1.3,S,0.12,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421650,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421649,Lineage 2,lineage2.2,S,0.06,R,3.2,S,None,None,S315T,None,S95T,INH-monoresistant,1,0,1,0
+ERS6421651,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421658,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421738,Lineage 4,lineage4.10,S,0.25,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6422226,Lineage 4,lineage4.1.1.3,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422194,Lineage 4,lineage4.1.1.3,S,0.12,S,0.1,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421652,Lineage 4,lineage4.1.1.3,S,0.25,NA,NA,S,None,None,None,None,S95T,Incomplete DST,1,0,1,0
+ERS6421653,Lineage 4,lineage4.3.2.1,NA,NA,S,0.05,S,None,None,None,None,S95T,Incomplete DST,1,0,0,0
+ERS6421654,Lineage 4,lineage4.4.1.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421774,Lineage 2,lineage2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422227,Lineage 4,lineage4.3.2.1,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422228,Lineage 2,lineage2.2.1,R,8.0,R,12.8,R,D435V,None,S315T,-17G>T,"D94G, S95T",MDR (RIF+INH),1,1,1,1
+ERS6421754,Lineage 3,lineage3,S,0.25,S,0.05,R,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422229,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421483,Lineage 4,lineage4.10,S,0.12,S,0.05,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421704,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421659,Lineage 4,lineage4.10,S,0.5,S,0.1,S,None,None,None,None,None,Susceptible (RIF+INH),1,0,1,0
+ERS6421484,Lineage 2,lineage2.2.6,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421485,Lineage 2,lineage2.2.6,S,0.06,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421661,Lineage 2,lineage2.2.6,S,0.25,S,<=0.025,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421660,Lineage 2,lineage2.2.6,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421655,Lineage 2,lineage2.2,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6422195,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421662,Lineage 4,lineage4.3.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421663,Lineage 2,lineage2.2.6,R,8.0,R,1.6,S,None,None,None,None,S95T,MDR (RIF+INH),1,1,1,1
+ERS6421656,Lineage 4,lineage4.3.4.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421705,Lineage 2,lineage2.2,S,0.06,R,0.4,S,None,None,None,-15C>T,S95T,INH-monoresistant,1,0,1,0
+ERS6421619,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421664,Lineage 3,lineage3,S,0.25,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421689,Lineage 2,lineage2.2,R,>8,R,0.4,R,S450L,None,None,-15C>T,"D94G, S95T",MDR (RIF+INH),1,1,1,1
+ERS6421620,Lineage 2,lineage2.2.6,S,0.06,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0
+ERS6421621,Lineage 4,lineage4.1.2.1,S,0.12,S,0.05,S,None,None,None,None,S95T,Susceptible (RIF+INH),1,0,1,0

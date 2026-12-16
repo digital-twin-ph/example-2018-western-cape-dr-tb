@@ -1,4 +1,4 @@
-Western Cape Drug-Resistant Tuberculosis (2008–2013) — Fieldwork Worked Example
+Western Cape Drug-Resistant Tuberculosis (2008–2013 & Cape Town WGS) — Fieldwork Worked Example
 Copyright 2026 Fieldwork Contributors
 
 THIRD-PARTY DATA & ATTRIBUTION NOTICES
@@ -11,17 +11,35 @@ THIRD-PARTY DATA & ATTRIBUTION NOTICES
           analysis." PLoS Medicine 2018;15(8):e1002638.
           DOI: 10.1371/journal.pmed.1002638 (CC BY 4.0)
    Data:  Dryad Digital Repository, DOI: 10.5061/dryad.34hp52d (CC0 1.0 Universal)
-   Derived lossless aggregate tables in data/*.csv preserve exact source counts
-   without patient-identifying records.
+   Derived lossless aggregate tables in data/western-cape-*.csv preserve exact source
+   counts without patient-identifying records.
 
-2. South Africa Local Municipality Boundaries (ZAF/ADM3, 2020)
+2. CRyPTIC Consortium (2022) Mycobacterium tuberculosis Compendium (Site 20, Cape Town)
+   Paper: The CRyPTIC Consortium. "A data compendium associating the genomes of
+          12,289 Mycobacterium tuberculosis isolates with quantitative resistance
+          phenotypes to 13 antibiotics." PLoS Biology 2022;20(8):e3001721.
+          DOI: 10.1371/journal.pbio.3001721 (CC BY 4.0)
+   Data:  EBI FTP / European Nucleotide Archive (Site 20, University of Cape Town,
+          448 isolates keyed exclusively by public ENA ERS* sample accessions).
+   Derived files: data/cryptic-cape-town-448-isolates.csv and
+          data/cryptic-cape-town-64-dr-core-snps.fasta (CC BY 4.0).
+
+3. Reference Genome & Resistance Mutation Catalogue
+   Reference: Mycobacterium tuberculosis H37Rv, NCBI RefSeq NC_000962.3
+              (U.S. Government Work / Public Domain). Four locus slices bundled in
+              data/mtb-h37rv-4loci-reference.fasta.
+   Catalogue: World Health Organization, "Catalogue of mutations in Mycobacterium
+              tuberculosis complex and their association with drug resistance",
+              2nd edition (2023), Open Data Commons Attribution License (ODC-By v1.0).
+
+4. South Africa Local Municipality Boundaries (ZAF/ADM3, 2020)
    Source: OCHA ROSEA and South African Municipal Demarcation Board via
            geoBoundaries gbOpen snapshot 1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc.
    Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO).
    Filtered to the 25 local municipalities of Western Cape Province in
    geo/western-cape-25-subdistricts.geojson.
 
-3. Repository Scripts & Documentation
+5. Repository Scripts & Documentation
    scripts/ are licensed under the Apache License, Version 2.0.
    Narrative prose, manual.json, and notes/*.png conceptual diagrams are licensed
    under Creative Commons Attribution 4.0 International (CC BY 4.0).

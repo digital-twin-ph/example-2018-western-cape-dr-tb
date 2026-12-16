@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/worked-example-manual/1",
   "example": "urn:fieldwork:example:western-cape-dr-tb-2018",
-  "intro": "Three workflows analyzing 222,748 microbiologically confirmed tuberculosis laboratory records across 397 clinics and 25 local municipalities in South Africa’s Western Cape Province (2008–2013; McIntosh et al., PLoS Med 2018, Dryad CC0-1.0). Every table and boundary file is bundled in this repository so all workflows run offline on a fresh device.",
+  "intro": "Five workflows pairing 222,748 routine Western Cape tuberculosis laboratory records (397 clinics, 25 local municipalities, 2008–2013; McIntosh et al., PLoS Med 2018, Dryad CC0-1.0) with 448 whole-genome-sequenced University of Cape Town M. tuberculosis isolates (CRyPTIC Site 20, PLoS Biol 2022, CC BY 4.0) anchored to NCBI RefSeq H37Rv (NC_000962.3). Every table, boundary file, and masked core-SNP FASTA is bundled so all five workflows run offline on a fresh device.",
   "workflows": [
     {
       "name": "Where in the Western Cape is drug-resistant TB concentrated?",
@@ -140,6 +140,110 @@
         { "run": true },
         {
           "see": "Among recorded ages, RIF% peaks in ages 25–34 (4.94%) and 35–44 (4.89%) and is lowest in 0–14 (2.36%) and 65+ (2.70%), while unrecorded age (19,084 records) carries the highest rate of all (5.33%). Female (4.68%) and Male (4.64%) rates are nearly identical."
+        }
+      ]
+    },
+    {
+      "name": "How accurately do multi-locus WHO TB mutations predict phenotypic DST in Cape Town, and how does resistance differ by lineage?",
+      "steps": [
+        {
+          "note": "Load all 448 real University of Cape Town (CRyPTIC Site 20, CC BY 4.0) M. tuberculosis isolates with UKMYC6 microdilution phenotypic DST and MNV-aware H37Rv (NC_000962.3) mutation calls across rpoB, minus-strand katG, inhA promoter, and gyrA."
+        },
+        {
+          "source": {
+            "site": "CRyPTIC Consortium, PLoS Biol 2022 (doi:10.1371/journal.pbio.3001721, CC BY 4.0; Site 20, University of Cape Town) & NCBI RefSeq H37Rv NC_000962.3 (Public Domain)",
+            "from": "https://doi.org/10.1371/journal.pbio.3001721",
+            "names": [
+              "cryptic-cape-town-448-isolates.csv",
+              "mtb-h37rv-4loci-reference.fasta"
+            ],
+            "how": "Derived deterministically from all 448 Site 20 masked VCFs + CRyPTIC reuse/genomes tables via scripts/prepare.py (handling multi-allelic PASS calls and phased MNVs)."
+          }
+        },
+        { "add": "table_input", "as": "cryptic_tbl" },
+        { "add": "table_input", "as": "cryptic_wide" },
+        {
+          "note": "Declare a diagnostic-accuracy study design with DA1.2 (enriched laboratory sample) so Fieldwork reports Sensitivity and Specificity with 95% intervals while withholding PPV and NPV."
+        },
+        { "add": "study_design", "as": "da_design" },
+        {
+          "note": "Apply whole-token (containsToken) WHO TB Mutation Catalogue 2nd ed. Group 1 rules across rpoB RRDR, katG S315, combined katG + inhA promoter (-15C>T, -17G>T), and gyrA QRDR (explicitly excluding benign lineage marker gyrA S95T present in 405/448 isolates)."
+        },
+        { "add": "apply_ruleset", "as": "who_tb_rules" },
+        { "connect": { "from": "cryptic_tbl", "to": "who_tb_rules", "port": "subjects" } },
+        { "add": "table_output", "as": "tbl_who_calls" },
+        { "connect": { "from": "who_tb_rules", "to": "tbl_who_calls", "port": "table" } },
+        { "add": "select_rows", "as": "rif_valid" },
+        { "connect": { "from": "who_tb_rules", "to": "rif_valid", "port": "records" } },
+        { "add": "two_by_two", "as": "da_rif" },
+        { "connect": { "from": "rif_valid", "to": "da_rif", "port": "records" } },
+        { "connect": { "from": "da_design", "to": "da_rif", "port": "design" } },
+        { "add": "table_output", "as": "tbl_da_rif" },
+        { "connect": { "from": "da_rif", "to": "tbl_da_rif", "port": "table" } },
+        { "add": "select_rows", "as": "inh_valid" },
+        { "connect": { "from": "who_tb_rules", "to": "inh_valid", "port": "records" } },
+        { "add": "two_by_two", "as": "da_katg_only" },
+        { "connect": { "from": "inh_valid", "to": "da_katg_only", "port": "records" } },
+        { "connect": { "from": "da_design", "to": "da_katg_only", "port": "design" } },
+        { "add": "table_output", "as": "tbl_da_katg" },
+        { "connect": { "from": "da_katg_only", "to": "tbl_da_katg", "port": "table" } },
+        { "add": "two_by_two", "as": "da_inh_combined" },
+        { "connect": { "from": "inh_valid", "to": "da_inh_combined", "port": "records" } },
+        { "connect": { "from": "da_design", "to": "da_inh_combined", "port": "design" } },
+        { "add": "table_output", "as": "tbl_da_inh" },
+        { "connect": { "from": "da_inh_combined", "to": "tbl_da_inh", "port": "table" } },
+        { "add": "rate", "as": "lin_rif_ci" },
+        { "connect": { "from": "cryptic_wide", "to": "lin_rif_ci", "port": "records" } },
+        { "add": "chart_output", "as": "chart_lin_rif" },
+        { "connect": { "from": "lin_rif_ci", "to": "chart_lin_rif", "port": "records" } },
+        { "add": "rate", "as": "lin_mdr_ci" },
+        { "connect": { "from": "cryptic_wide", "to": "lin_mdr_ci", "port": "records" } },
+        { "add": "chart_output", "as": "chart_lin_mdr" },
+        { "connect": { "from": "lin_mdr_ci", "to": "chart_lin_mdr", "port": "records" } },
+        { "run": true },
+        {
+          "see": "rpoB RRDR predicts UKMYC6 RIF DST with Se = 85.71% (36/42, exact 95% CI 71.46–94.57%) and Sp = 98.24% (390/397, Wilson 96.41–99.14%); all 7/7 'false positives' are borderline WHO Group 1 rpoB L452P isolates (MIC 0.12–0.25 mg/L), while 2/6 'false negatives' carry non-RRDR rpoB V170F. For INH (n = 436), adding inhA promoter to katG S315T jumps Se +41.5 points from 31.71% (13/41) to 73.17% (30/41, Sp = 99.49%). Exact-token gyrA rules flag 7 real pre-XDR Beijing isolates (6/7 LEV-R) while cleanly ignoring 405 benign S95T-only isolates. Under DA1.2, PPV and NPV are withheld. Lineage 2 Beijing carries 9.14% MDR (16/175) versus 0.82% (2/244) in Lineage 4 — an 11-fold concentration."
+        }
+      ]
+    },
+    {
+      "name": "Which Cape Town drug-resistant TB isolates fall within the <= 5 SNP recent-transmission threshold?",
+      "steps": [
+        {
+          "note": "Load the declared-aligned 64-isolate × 5,066-site resistance-masked core-SNP FASTA covering every phenotypically RIF- or INH-resistant Cape Town isolate (with full rpoB, katG, inhA, and gyrA resistance loci excluded)."
+        },
+        {
+          "source": {
+            "site": "CRyPTIC Consortium, PLoS Biol 2022 (CC BY 4.0; Site 20, University of Cape Town)",
+            "from": "https://doi.org/10.1371/journal.pbio.3001721",
+            "names": [
+              "cryptic-cape-town-64-dr-core-snps.fasta"
+            ],
+            "how": "Built from genome-wide PASS core SNPs across the 64 Cape Town DR-TB VCFs with full resistance loci masked out via scripts/prepare.py."
+          }
+        },
+        { "add": "sequence_input", "as": "seq_dr64" },
+        {
+          "note": "Compute pairwise SNP distances at the Walker et al. (2013) <= 5 SNP recent-transmission cutoff (minOverlap = 4,000 bp) and a <= 12 SNP sensitivity check, then shape the <= 5 SNP links into a force-laid transmission network."
+        },
+        { "add": "genetic_distance", "as": "dist_snp5" },
+        { "connect": { "from": "seq_dr64", "to": "dist_snp5", "port": "sequences" } },
+        { "add": "shape_table_as_network", "as": "tb_nodes" },
+        { "connect": { "from": "dist_snp5", "to": "tb_nodes", "port": "records" } },
+        { "add": "shape_table_as_network", "as": "tb_links" },
+        { "connect": { "from": "dist_snp5", "to": "tb_links", "port": "records" } },
+        { "add": "network_output", "as": "net_tb_clusters" },
+        { "connect": { "from": "tb_nodes", "to": "net_tb_clusters", "port": "nodes" } },
+        { "connect": { "from": "tb_links", "to": "net_tb_clusters", "port": "links" } },
+        { "add": "table_output", "as": "tbl_snp5" },
+        { "connect": { "from": "dist_snp5", "to": "tbl_snp5", "port": "table" } },
+        { "add": "genetic_distance", "as": "dist_snp12" },
+        { "connect": { "from": "seq_dr64", "to": "dist_snp12", "port": "sequences" } },
+        { "add": "table_output", "as": "tbl_snp12" },
+        { "connect": { "from": "dist_snp12", "to": "tbl_snp12", "port": "table" } },
+        { "run": true },
+        {
+          "see": "At <= 5 resistance-masked core SNPs, 17 links connect 20 of 64 Cape Town DR-TB isolates (31.3%) into 8 clusters: one 6-isolate Lineage 4.4.1.1 RIF-monoresistant outbreak sharing the multi-nucleotide rpoB D435F variant (2–5 SNPs) plus seven 2-isolate pairs (0–2 SNPs), including a 0-SNP non-RRDR rpoB V170F pair and a 1-SNP Lineage 2.2.1 pre-XDR-TB pair (rpoB D435V + katG S315T + inhA -17G>T + gyrA A90V). Relaxing to <= 12 SNPs expands to 39 links."
         }
       ]
     }

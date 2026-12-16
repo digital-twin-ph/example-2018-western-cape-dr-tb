@@ -40,11 +40,32 @@
       "bytes": 14552,
       "sha256": "3a86b46b0a0182e0abb9a9e2faabd7edfb6711e6380422aa548a8edbcd056736",
       "licence": "CC-BY-4.0"
+    },
+    {
+      "file": "CRyPTIC_reuse_table_20240917.csv",
+      "url": "http://ftp.ebi.ac.uk/pub/databases/cryptic/release_june2022/reuse/CRyPTIC_reuse_table_20240917.csv",
+      "bytes": 5393811,
+      "sha256": "f785ae87f2bfb7f39f08d2ca2618a1925a290c39bfdfd5a535995b1827541c1b",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "file": "GENOMES.csv.gz",
+      "url": "http://ftp.ebi.ac.uk/pub/databases/cryptic/release_june2022/reproducibility/data_tables/cryptic-analysis-group/GENOMES.csv.gz",
+      "bytes": 5215282,
+      "sha256": "0ea44f01c835260f85f1cde7930d5d0608915433b6faeabe92132a6a71980be4",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "file": "h37rv-4loci.fasta",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_000962.3",
+      "bytes": 625,
+      "sha256": "9401b7ac0cc958235dcdd15649a4aaa84982b89575734be4086a58166942d80f",
+      "licence": "U.S. Public Domain (NCBI RefSeq)"
     }
   ],
   "licence": {
-    "stated": "CC0-1.0 for laboratory surveillance data derived from McIntosh et al. 2018 (Dryad doi:10.5061/dryad.34hp52d); CC-BY-4.0 for accompanying methods/S3 Text and diagrams; CC-BY-3.0-IGO for South Africa ADM3 local municipality boundaries (OCHA ROSEA / South African Municipal Demarcation Board via geoBoundaries); Apache-2.0 for scripts/.",
-    "note": "Zero patient-identifying records are bundled: all 222,748 Dryad rows are aggregated losslessly to clinic-by-year, subdistrict, annual phenotype, and age-by-sex counts. No GADM non-commercial polygons and no CC-BY-NC-SA WHO PDF tables are redistributed."
+    "stated": "CC0-1.0 for McIntosh et al. 2018 Western Cape laboratory surveillance tables (Dryad doi:10.5061/dryad.34hp52d); CC-BY-4.0 for CRyPTIC Site 20 University of Cape Town genotype-phenotype data (PLoS Biol 2022, doi:10.1371/journal.pbio.3001721), S3 Text, narrative, and diagrams; U.S. Public Domain for NCBI RefSeq H37Rv (NC_000962.3); CC-BY-3.0-IGO for South Africa ADM3 local municipality boundaries (OCHA ROSEA / South African Municipal Demarcation Board via geoBoundaries); Apache-2.0 for scripts/.",
+    "note": "Zero patient-identifying records are bundled: McIntosh rows are aggregated losslessly, CRyPTIC isolates are keyed only by public ENA accessions (ERS*), and no CC-BY-NC-SA or GADM non-commercial files are redistributed."
   },
   "derivation": "Deterministic build via scripts/prepare.py from Dryad geospatial_tb_south_africa_tab-delim.txt (222,748 rows, 597 unique clinic coordinates, 397 location codes) and geoBoundaries ZAF ADM3 snapshot 1c423398 filtered to the 25 Western Cape local municipalities (City of Cape Town + 24 municipalities across 6 districts). Every clinic coordinate (597/597) and every laboratory record (222,748/222,748) fell cleanly inside one of the 25 municipalities. Upstream count gaps preserved and reported without fabrication: McIntosh abstract reports 10,255 RIF-resistant people of 222,735; Table 1 reports 10,762 resistant episodes of 231,844; Dryad holds 10,318 rows with RIF.test = 1 of 222,748 (including 48 location codes with < 20 rows, flagged in small_clinic_under_20 = yes). Approximately half of confirmed TB cases lacked confirmatory LPA/culture DST and were coded 0, making resistance percentages lower bounds; 2013 is a half-year.",
   "files": [
@@ -83,6 +104,25 @@
       "bytes": 1024,
       "sha256": "013ea385821d24fff44a1d4305ccbee284d7cce021de21e6b9b7f3387e936c23",
       "rows": 29
+    },
+    {
+      "file": "data/mtb-h37rv-4loci-reference.fasta",
+      "bytes": 625,
+      "sha256": "9401b7ac0cc958235dcdd15649a4aaa84982b89575734be4086a58166942d80f",
+      "sequences": 4
+    },
+    {
+      "file": "data/cryptic-cape-town-448-isolates.csv",
+      "bytes": 47217,
+      "sha256": "373c39edb1b36ea3c96a0f7b5cb795e612798dcf9fd1235ea7d87684294a5224",
+      "rows": 448
+    },
+    {
+      "file": "data/cryptic-cape-town-64-dr-core-snps.fasta",
+      "bytes": 328448,
+      "sha256": "cb89b7e02cd7456af1b87a950972a3a53c600bcca10d2dfc404ad64db4af1f2c",
+      "sequences": 64,
+      "aligned_bp": 5066
     },
     {
       "file": "geo/western-cape-25-subdistricts.geojson",

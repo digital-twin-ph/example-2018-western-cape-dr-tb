@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Build and headlessly verify fieldwork-project.json.gz for the Western Cape
- *  Drug-Resistant Tuberculosis (DR-TB, 2008–2013) worked example and Story Map
- *  against Fieldwork 0.232.0.
+ *  Drug-Resistant Tuberculosis (DR-TB, 2008–2013 & CRyPTIC Cape Town WGS)
+ *  worked example and Story Map against Fieldwork 0.232.0.
  */
 import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
@@ -20,6 +20,7 @@ const {assignPayloadRefs, validateProject} = await import(join(FW, 'build/projec
 const {readNotes} = await import(join(FW, 'build/notes.js'));
 const {readNoteImage, readNoteImagePayload, noteImageDigest} = await import(join(FW, 'build/note-image.js'));
 const {WRITTEN_IN_WORKFLOW} = await import(join(FW, 'build/rulesets.js'));
+const {parseFasta} = await import(join(FW, 'build/sequence-set.js'));
 const {defaultSpatialReference} = await import(join(FW, 'build/spatial-reference.js'));
 const {boundaryFingerprint} = await import(join(FW, 'build/study-area.js'));
 const {readStory} = await import(join(FW, 'build/story-map.js'));
@@ -192,6 +193,7 @@ const clinicsCsv = loadCsv('data/western-cape-clinics.csv');
 const annualTotalsCsv = loadCsv('data/western-cape-annual-totals.csv');
 const annualPhenoCsv = loadCsv('data/western-cape-annual-phenotypes.csv');
 const demoCsv = loadCsv('data/western-cape-demographics.csv');
+const crypticCsv = loadCsv('data/cryptic-cape-town-448-isolates.csv');
 
 // =========================================================================
 // WORKFLOW 1: Subdistrict Burden, Spatial Clustering & Count vs. Rate Contrast
@@ -510,10 +512,289 @@ const wf3 = layoutWorkflow({
   ],
 });
 
+// =========================================================================
+// WORKFLOW 4 (STAGE 2): Multi-Locus WHO TB Rules, Diagnostic Accuracy & Lineage Burden
+// =========================================================================
+const wf4 = layoutWorkflow({
+  schema: 'fieldwork/workflow/1',
+  name: 'How accurately do multi-locus WHO TB mutations predict phenotypic DST in Cape Town, and how does resistance differ by lineage?',
+  nodes: [
+    makeLongTableNode('cryptic_tbl', '448 Cape Town M. tuberculosis isolates (CRyPTIC Site 20)', crypticCsv, {
+      keys: [
+        'ena_sample', 'lineage', 'sublineage', 'rif_dst', 'rif_mic', 'inh_dst', 'inh_mic', 'lev_dst',
+        'rpob_mutations', 'rpob_outside_rrdr', 'katg_mutations', 'inha_promoter_mutations', 'gyra_mutations', 'dr_phenotype',
+      ],
+      valueField: 'isolates',
+      unit: 'isolates',
+    }),
+    makeWideTableNode('cryptic_wide', '448 Cape Town isolates by lineage (CRyPTIC Site 20)', crypticCsv, {
+      subjectKeys: ['ena_sample', 'lineage'],
+      valueColumns: ['isolates', 'rif_r_num', 'rif_tested_num', 'mdr_num'],
+      unit: 'isolates',
+    }),
+    {
+      id: 'da_design', type: 'study_design', x: 0, y: 0,
+      params: {
+        label: 'Diagnostic accuracy study (CRyPTIC enriched sample — PPV/NPV withheld)',
+        design: 'diagnostic-accuracy',
+        period: '2017–2020 (CRyPTIC Site 20, University of Cape Town)',
+        unitOfAnalysis: 'isolate',
+        note: 'CRyPTIC Site 20 (University of Cape Town) paired Illumina WGS with UKMYC6 microdilution phenotypic DST across 448 isolates, enriched for drug resistance relative to routine clinic testing. Sensitivity and specificity are estimable; positive and negative predictive values are withheld under DA1.2.',
+        answers: {DA1: {option: 'DA1.2'}},
+      },
+    },
+    {
+      id: 'who_tb_rules', type: 'apply_ruleset', x: 0, y: 0,
+      params: {
+        label: 'WHO 2nd ed. multi-locus TB resistance rules (rpoB, katG, inhA promoter, gyrA)',
+        ruleset: writtenPin('table'),
+        parameters: {},
+        authored: {
+          title: 'WHO 2nd ed. TB Mutation Catalogue Group 1 multi-locus screen (rpoB, katG, inhA promoter, gyrA)',
+          description: 'Applies whole-token WHO Catalogue 2nd ed. resistance rules across four H37Rv (NC_000962.3) loci: rpoB RRDR (+ strand), katG (- strand), inhA/fabG1 promoter (+ strand), and gyrA QRDR (+ strand, explicitly excluding benign lineage marker S95T present in 405/448 = 90.4% of isolates).',
+          mustNotBeReadAs: 'Individual patient prescribing advice; population genotypic-to-phenotypic audit only. Borderline rpoB L452P mutations are WHO Group 1 yet frequently test susceptible at the 0.5 mg/L UKMYC6 ECOFF, and benign gyrA S95T must never be flagged as fluoroquinolone resistance.',
+          parameters: [],
+          fields: [
+            {attribute: 'rpob_mutations', predicate: 'fwa:rpob', kind: 'term'},
+            {attribute: 'katg_mutations', predicate: 'fwa:katg', kind: 'term'},
+            {attribute: 'inha_promoter_mutations', predicate: 'fwa:inha', kind: 'term'},
+            {attribute: 'gyra_mutations', predicate: 'fwa:gyra', kind: 'term'},
+          ],
+          rules: [
+            {
+              any: [{all: [{field: 'fwa:rpob', comparator: 'containsToken', value: 'S450L, S450W, H445Y, H445D, H445R, H445L, H445N, D435V, D435F, D435Y, D435G, L452P, L430P, Q432K, Q432P, Q432L, I491F'}]}],
+              then: [{predicate: 'fwa:rpob_call', column: 'rpob_call', value: 'fwa:Predicted_R'}],
+            },
+            {
+              any: [{all: [{field: 'fwa:katg', comparator: 'containsToken', value: 'S315T, S315N, S315I'}]}],
+              then: [{predicate: 'fwa:katg_only_call', column: 'katg_only_call', value: 'fwa:Predicted_R'}],
+            },
+            {
+              any: [
+                {all: [{field: 'fwa:katg', comparator: 'containsToken', value: 'S315T, S315N, S315I'}]},
+                {all: [{field: 'fwa:inha', comparator: 'containsToken', value: '-15C>T, -17G>T, -8T>C, -8T>A'}]},
+              ],
+              then: [{predicate: 'fwa:inh_combined_call', column: 'inh_combined_call', value: 'fwa:Predicted_R'}],
+            },
+            {
+              any: [{all: [{field: 'fwa:gyra', comparator: 'containsToken', value: 'A90V, S91P, D94G, D94A, D94N, D94Y, D94H, G88C, G88A'}]}],
+              then: [{predicate: 'fwa:fq_call', column: 'fq_call', value: 'fwa:Predicted_R'}],
+            },
+          ],
+          otherwise: [
+            {predicate: 'fwa:rpob_call', column: 'rpob_call', value: 'fwa:Predicted_S'},
+            {predicate: 'fwa:katg_only_call', column: 'katg_only_call', value: 'fwa:Predicted_S'},
+            {predicate: 'fwa:inh_combined_call', column: 'inh_combined_call', value: 'fwa:Predicted_S'},
+            {predicate: 'fwa:fq_call', column: 'fq_call', value: 'fwa:Predicted_S'},
+          ],
+        },
+      },
+    },
+    {
+      id: 'rif_valid', type: 'select_rows', x: 0, y: 0,
+      params: {label: '439 isolates with valid UKMYC6 RIF DST (R or S)', keyColumn: 'rif_dst', values: ['R', 'S']},
+    },
+    {
+      id: 'da_rif', type: 'two_by_two', x: 0, y: 0,
+      params: {
+        label: 'Diagnostic accuracy: rpoB RRDR genotype vs. UKMYC6 RIF DST (n = 439)',
+        exposureColumn: 'rpob_call', exposed: 'Predicted R', unexposed: 'Predicted S',
+        outcomeColumn: 'rif_dst', caseValue: 'R', nonCaseValue: 'S', rowsAreSubjects: true, level: 95,
+      },
+    },
+    {
+      id: 'inh_valid', type: 'select_rows', x: 0, y: 0,
+      params: {label: '436 isolates with valid UKMYC6 INH DST (R or S)', keyColumn: 'inh_dst', values: ['R', 'S']},
+    },
+    {
+      id: 'da_katg_only', type: 'two_by_two', x: 0, y: 0,
+      params: {
+        label: 'Diagnostic accuracy: katG S315T alone vs. UKMYC6 INH DST (n = 436)',
+        exposureColumn: 'katg_only_call', exposed: 'Predicted R', unexposed: 'Predicted S',
+        outcomeColumn: 'inh_dst', caseValue: 'R', nonCaseValue: 'S', rowsAreSubjects: true, level: 95,
+      },
+    },
+    {
+      id: 'da_inh_combined', type: 'two_by_two', x: 0, y: 0,
+      params: {
+        label: 'Diagnostic accuracy: katG + inhA promoter vs. UKMYC6 INH DST (n = 436)',
+        exposureColumn: 'inh_combined_call', exposed: 'Predicted R', unexposed: 'Predicted S',
+        outcomeColumn: 'inh_dst', caseValue: 'R', nonCaseValue: 'S', rowsAreSubjects: true, level: 95,
+      },
+    },
+    {
+      id: 'lin_rif_ci', type: 'rate', x: 0, y: 0,
+      params: {
+        label: 'Rifampicin resistance (%) by M. tuberculosis lineage with 95% intervals',
+        source: 'table', tableForm: 'long', measureKey: 'measure',
+        numeratorField: 'rif_r_num', denominatorField: 'rif_tested_num',
+        groupBy: 'lineage', denominatorUnit: 'people', rateKind: 'proportion',
+        multiplier: 100, minimumDenominator: 1, interval: true,
+        numeratorPeriod: 'CRyPTIC Site 20 (University of Cape Town, RIF-R patient isolates)',
+        denominatorVintage: '439 patient isolates with valid UKMYC6 RIF DST (exact Clopper-Pearson for n < 300)',
+      },
+    },
+    {
+      id: 'lin_mdr_ci', type: 'rate', x: 0, y: 0,
+      params: {
+        label: 'MDR-TB (RIF+INH, %) by M. tuberculosis lineage with 95% intervals',
+        source: 'table', tableForm: 'long', measureKey: 'measure',
+        numeratorField: 'mdr_num', denominatorField: 'rif_tested_num',
+        groupBy: 'lineage', denominatorUnit: 'people', rateKind: 'proportion',
+        multiplier: 100, minimumDenominator: 1, interval: true,
+        numeratorPeriod: 'CRyPTIC Site 20 (University of Cape Town, MDR patient isolates)',
+        denominatorVintage: '439 patient isolates with valid UKMYC6 RIF DST (Lineage 2 Beijing vs. Lineage 4)',
+      },
+    },
+    {
+      id: 'tbl_da_rif', type: 'table_output', x: 0, y: 0,
+      params: {label: '2×2 accuracy: rpoB RRDR vs. RIF DST (PPV/NPV withheld)', inputMode: 'table'},
+    },
+    {
+      id: 'tbl_da_katg', type: 'table_output', x: 0, y: 0,
+      params: {label: '2×2 accuracy: katG S315T alone vs. INH DST', inputMode: 'table'},
+    },
+    {
+      id: 'tbl_da_inh', type: 'table_output', x: 0, y: 0,
+      params: {label: '2×2 accuracy: katG + inhA promoter vs. INH DST', inputMode: 'table'},
+    },
+    {
+      id: 'chart_lin_rif', type: 'chart_output', x: 0, y: 0,
+      params: {
+        label: 'Rifampicin resistance (%) by lineage (n = 439)',
+        chartTitle: 'Rifampicin resistance (%) across M. tuberculosis lineages in Cape Town (CRyPTIC Site 20, n = 439)',
+        subtitle: 'Lineage 2 Beijing carries 14.3% RIF resistance (25/175) versus 5.7% (14/244) in Lineage 4 Euro-American.',
+        sourceNote: 'CRyPTIC Consortium, PLoS Biol 2022 (CC BY 4.0); University of Cape Town (Site 20). Exact Clopper-Pearson 95% intervals.',
+      },
+    },
+    {
+      id: 'chart_lin_mdr', type: 'chart_output', x: 0, y: 0,
+      params: {
+        label: 'MDR-TB (%) by lineage (Lineage 2 vs. Lineage 4)',
+        chartTitle: 'Multidrug-resistant TB (%) by lineage in Cape Town (CRyPTIC Site 20, n = 439)',
+        subtitle: 'Lineage 2 Beijing holds 16/19 MDR isolates (9.1%) versus 0.8% (2/244) in Lineage 4 — an 11× concentration of MDR-TB.',
+        sourceNote: 'CRyPTIC Consortium, PLoS Biol 2022 (CC BY 4.0); University of Cape Town (Site 20).',
+      },
+    },
+    {
+      id: 'tbl_who_calls', type: 'table_output', x: 0, y: 0,
+      params: {label: 'Per-isolate WHO multi-locus calls (448 isolates)', inputMode: 'table'},
+    },
+  ],
+  edges: [
+    edge('e1', 'cryptic_tbl', 'who_tb_rules', 'subjects'),
+    edge('e2', 'who_tb_rules', 'tbl_who_calls', 'table'),
+    edge('e3', 'who_tb_rules', 'rif_valid', 'records'),
+    edge('e4', 'rif_valid', 'da_rif', 'records'),
+    edge('e5', 'da_design', 'da_rif', 'design'),
+    edge('e6', 'da_rif', 'tbl_da_rif', 'table'),
+    edge('e7', 'who_tb_rules', 'inh_valid', 'records'),
+    edge('e8', 'inh_valid', 'da_katg_only', 'records'),
+    edge('e9', 'da_design', 'da_katg_only', 'design'),
+    edge('e10', 'da_katg_only', 'tbl_da_katg', 'table'),
+    edge('e11', 'inh_valid', 'da_inh_combined', 'records'),
+    edge('e12', 'da_design', 'da_inh_combined', 'design'),
+    edge('e13', 'da_inh_combined', 'tbl_da_inh', 'table'),
+    edge('e14', 'cryptic_wide', 'lin_rif_ci', 'records'),
+    edge('e15', 'lin_rif_ci', 'chart_lin_rif', 'records'),
+    edge('e16', 'cryptic_wide', 'lin_mdr_ci', 'records'),
+    edge('e17', 'lin_mdr_ci', 'chart_lin_mdr', 'records'),
+  ],
+});
+
+// =========================================================================
+// WORKFLOW 5 (STAGE 2): Resistance-Masked Core-SNP Clustering of 64 Cape Town DR-TB Isolates
+// =========================================================================
+const drFastaRaw = readFileSync(join(REPO, 'data/cryptic-cape-town-64-dr-core-snps.fasta'));
+const drFastaSha = sha256(drFastaRaw);
+const drCoreSequenceSet = parseFasta(drFastaRaw.toString('utf8'), {
+  alphabet: 'dna',
+  declaredAligned: true,
+  source: {
+    filename: 'data/cryptic-cape-town-64-dr-core-snps.fasta',
+    bytes: drFastaRaw.length,
+    sha256: drFastaSha,
+  },
+});
+
+const wf5 = layoutWorkflow({
+  schema: 'fieldwork/workflow/1',
+  name: 'Which Cape Town drug-resistant TB isolates fall within the <= 5 SNP recent-transmission threshold?',
+  nodes: [
+    {
+      id: 'seq_dr64', type: 'sequence_input', x: 0, y: 0,
+      params: {
+        label: '64 Cape Town DR-TB isolates — 5,066 resistance-masked core SNPs (CRyPTIC Site 20)',
+        alphabet: 'dna',
+        declaredAligned: true,
+        sourceInfo: {fileName: 'data/cryptic-cape-town-64-dr-core-snps.fasta', format: 'fasta'},
+        data: drCoreSequenceSet,
+      },
+    },
+    {
+      id: 'dist_snp5', type: 'genetic_distance', x: 0, y: 0,
+      params: {
+        label: 'Pairwise core-SNP links (<= 5 SNPs, Walker et al. 2013 threshold)',
+        metric: 'snp',
+        ambiguityMode: 'resolve',
+        maxDistance: 5,
+        minOverlap: 4000,
+        maskPreset: 'none',
+      },
+    },
+    {
+      id: 'dist_snp12', type: 'genetic_distance', x: 0, y: 0,
+      params: {
+        label: 'Sensitivity check: broader <= 12 SNP transmission window',
+        metric: 'snp',
+        ambiguityMode: 'resolve',
+        maxDistance: 12,
+        minOverlap: 4000,
+        maskPreset: 'none',
+      },
+    },
+    {
+      id: 'tb_nodes', type: 'shape_table_as_network', x: 0, y: 0,
+      params: {label: 'Clustered DR-TB isolates (nodes)', shape: 'links', gives: 'nodes', from: 'sequence_a', to: 'sequence_b'},
+    },
+    {
+      id: 'tb_links', type: 'shape_table_as_network', x: 0, y: 0,
+      params: {label: 'Recent-transmission links (<= 5 SNPs)', shape: 'links', gives: 'links', from: 'sequence_a', to: 'sequence_b'},
+    },
+    {
+      id: 'net_tb_clusters', type: 'network_output', x: 0, y: 0,
+      params: {
+        label: 'Cape Town DR-TB clusters (<= 5 resistance-masked SNPs)',
+        chartTitle: 'Recent DR-TB transmission clusters among 64 Cape Town isolates (<= 5 resistance-masked core SNPs)',
+      },
+    },
+    {
+      id: 'tbl_snp5', type: 'table_output', x: 0, y: 0,
+      params: {label: 'Pairwise DR-TB links at <= 5 core SNPs', inputMode: 'table'},
+    },
+    {
+      id: 'tbl_snp12', type: 'table_output', x: 0, y: 0,
+      params: {label: 'Sensitivity: pairwise DR-TB links at <= 12 core SNPs', inputMode: 'table'},
+    },
+  ],
+  edges: [
+    edge('e1', 'seq_dr64', 'dist_snp5', 'sequences'),
+    edge('e2', 'dist_snp5', 'tb_nodes', 'records'),
+    edge('e3', 'dist_snp5', 'tb_links', 'records'),
+    edge('e4', 'tb_nodes', 'net_tb_clusters', 'nodes'),
+    edge('e5', 'tb_links', 'net_tb_clusters', 'links'),
+    edge('e6', 'dist_snp5', 'tbl_snp5', 'table'),
+    edge('e7', 'seq_dr64', 'dist_snp12', 'sequences'),
+    edge('e8', 'dist_snp12', 'tbl_snp12', 'table'),
+  ],
+});
+
 const workflows = [
   {key: 'western-cape-dr-tb-2018/w1', wf: wf1},
   {key: 'western-cape-dr-tb-2018/w2', wf: wf2},
   {key: 'western-cape-dr-tb-2018/w3', wf: wf3},
+  {key: 'western-cape-dr-tb-2018/w4', wf: wf4},
+  {key: 'western-cape-dr-tb-2018/w5', wf: wf5},
 ];
 
 // =========================================================================
@@ -535,18 +816,10 @@ for (const {key, wf} of workflows) {
   results[key] = res;
 }
 
-// Print key computed stats so Notes & Manual reflect exact live Fieldwork outputs
-const w1Res = results['western-cape-dr-tb-2018/w1'];
-const moranOut = w1Res.results?.get?.('moran_rif') ?? w1Res.results?.moran_rif ?? w1Res.values?.moran_rif;
-console.log('\n[W1 result keys]', Object.keys(w1Res), 'moran keys:', moranOut ? Object.keys(moranOut) : null);
-if (moranOut?.moran) {
-  console.log('[Moran I on 25 Western Cape subdistricts RR-TB%]', JSON.stringify(moranOut.moran));
-}
-const w3Res = results['western-cape-dr-tb-2018/w3'];
-const ageOut = w3Res.results?.get?.('age_rif_ci') ?? w3Res.results?.age_rif_ci ?? w3Res.values?.age_rif_ci;
-const sexOut = w3Res.results?.get?.('sex_rif_ci') ?? w3Res.results?.sex_rif_ci ?? w3Res.values?.sex_rif_ci;
-if (ageOut?.rows) console.log('[Age RIF% rows]', ageOut.rows.map(r => `${r.label}: ${r.numerator}/${r.denominator} = ${r.rate?.toFixed(2)}% [${r.lower?.toFixed(2)}-${r.upper?.toFixed(2)}%]`));
-if (sexOut?.rows) console.log('[Sex RIF% rows]', sexOut.rows.map(r => `${r.label}: ${r.numerator}/${r.denominator} = ${r.rate?.toFixed(2)}% [${r.lower?.toFixed(2)}-${r.upper?.toFixed(2)}%]`));
+// Print concise live summary of key computed outputs
+const w4Res = results['western-cape-dr-tb-2018/w4'];
+const w5Res = results['western-cape-dr-tb-2018/w5'];
+console.log(`\n[Stage 2 live check] da_rif=${w4Res.tables?.da_rif?.rows?.length} cells, da_katg_only=${w4Res.tables?.da_katg_only?.rows?.length} cells, da_inh_combined=${w4Res.tables?.da_inh_combined?.rows?.length} cells, dist_snp5=${w5Res.tables?.dist_snp5?.rows?.length} links, dist_snp12=${w5Res.tables?.dist_snp12?.rows?.length} links, tb_nodes=${w5Res.tables?.tb_nodes?.rows?.length} clustered isolates`);
 
 // Load conceptual PNG diagrams for Explore stops
 const images = {};
@@ -579,26 +852,29 @@ const d2 = await loadDiagram(
 // STORY MAP WRITTEN PARTS (project.publication)
 // =========================================================================
 const publication = {
-  'role:storySubtitle': 'Mapping 222,748 confirmed tuberculosis laboratory records across 397 clinics and 25 local municipalities in South Africa’s Western Cape (2008–2013) — contrasting rural hotspots against metro volume, exposing INH-monoresistance missed by RIF-only screening, and auditing denominator contraction.',
+  'role:storySubtitle': 'From 222,748 routine Western Cape tuberculosis laboratory records (397 clinics, 25 local municipalities, 2008–2013) to 448 whole-genome-sequenced Cape Town M. tuberculosis isolates (CRyPTIC Site 20) — connecting spatial burden and RIF-only screening gaps to multi-locus WHO resistance prediction, honest diagnostic accuracy, lineage concentration, and resistance-masked core-SNP transmission clusters.',
   'role:storyIntroduction': [
-    'When a tuberculosis control program maps drug resistance across a province, two traps wait immediately: **percentages hide absolute caseload**, and **rising annual percentages can come from a shrinking denominator**.',
-    'This worked example analyzes **222,748** microbiologically confirmed TB laboratory records from **McIntosh et al. (*PLoS Med* 2018; Dryad CC0-1.0)** across **397** clinic codes and **25** local municipalities (`geoBoundaries ZAF ADM3`) in South Africa’s Western Cape Province (`2008–2013`) through three live, auditable workflows:',
-    '1. **Where in the Western Cape is DR-TB concentrated?** Join all 25 municipalities, compute exact Clopper-Pearson (`n < 300`) and Wilson (`n >= 300`) 95% confidence intervals, test spatial clustering with queen-contiguity Moran’s I, and contrast metro clinic counts against rural rates.\n2. **What does rifampicin-only screening miss — and why did annual RIF% climb from 4.2% to 6.5%?** Separate MDR, RIF-monoresistant, and INH-monoresistant TB, then plot annual total laboratory denominators beside annual percentages.\n3. **How does rifampicin resistance vary by age, sex, and subdistrict scale?** Stratify all 222,748 records while keeping missing age (`19,084`) and sex (`11,391`) explicitly visible.',
-    'Every data map and chart below is computed live from the bundled CC0 tables; scroll to **Explore** for two conceptual framework diagrams (including the Stage 2 bridge to multi-locus H37Rv bacterial genomics).',
+    'When a tuberculosis control program maps drug resistance across a province, two traps wait immediately: **percentages hide absolute caseload**, and **rising annual percentages can come from a shrinking denominator**. And when the program moves from phenotypic laboratory testing to molecular genomics, two more traps appear: **single-locus assays miss isoniazid and non-RRDR resistance**, and **enriched laboratory cohorts cannot estimate predictive values**.',
+    'This worked example pairs **222,748** microbiologically confirmed Western Cape TB records (**McIntosh et al., *PLoS Med* 2018; Dryad CC0-1.0**) across **397** clinic codes and **25** local municipalities (`geoBoundaries ZAF ADM3`) with **448** whole-genome-sequenced *M. tuberculosis* isolates from **University of Cape Town (CRyPTIC Site 20, *PLoS Biol* 2022, CC BY 4.0)** anchored to NCBI RefSeq H37Rv (`NC_000962.3`) across five live, auditable workflows:',
+    '1. **Where in the Western Cape is DR-TB concentrated?** Join all 25 municipalities, compute exact Clopper-Pearson (`n < 300`) and Wilson (`n >= 300`) 95% confidence intervals, test spatial clustering with queen-contiguity Moran’s I, and contrast metro clinic counts against rural rates.\n2. **What does rifampicin-only screening miss — and why did annual RIF% climb from 4.2% to 6.5%?** Separate MDR, RIF-monoresistant, and INH-monoresistant TB, then plot annual total laboratory denominators beside annual percentages.\n3. **How does rifampicin resistance vary by age, sex, and subdistrict scale?** Stratify all 222,748 records while keeping missing age (`19,084`) and sex (`11,391`) explicitly visible.\n4. **How accurately do multi-locus WHO TB mutations predict phenotypic DST in Cape Town, and how does resistance differ by lineage?** Classify 448 real Cape Town genomes across *rpoB*, minus-strand *katG*, the *inhA* promoter, and *gyrA* (excluding benign `S95T`), evaluate `Two-by-two` diagnostic accuracy under `DA1.2` (withholding PPV/NPV honestly), and compare Lineage 2 Beijing against Lineage 4.\n5. **Which Cape Town DR-TB isolates fall within the `<= 5 SNP` recent-transmission threshold?** Compute resistance-masked core-SNP distances across 5,066 genome-wide sites on all 64 Cape Town DR-TB isolates and map their molecular clusters.',
+    'Every map, chart, 2×2 accuracy table, and SNP cluster network below is computed live from the bundled open files; scroll to **Explore** for two conceptual framework diagrams.',
   ].join('\n\n'),
   'role:conclusion': [
-    'Auditing 222,748 routine Western Cape TB records across geography, phenotype, time, and demography yields four actionable lessons:',
-    '- **Proportional hotspots sit on the rural West Coast and Garden Route, while absolute caseload sits in Cape Town.** Matzikama (**12.07% RIF, 9.50% MDR**) and Cederberg (**10.82% RIF, 9.64% MDR**) experience nearly **3×** Cape Town’s rate (**4.35% RIF, 3.55% MDR**), yet Cape Town’s **154 clinics** hold **67.7%** of all confirmed TB records (`150,870`) and **65.3%** of all MDR cases (`5,353 / 8,200`).\n- **Rifampicin-only screening misses 4,069 INH-monoresistant cases (`28.3%` of all 14,387 resistant records).** Another **2,118** records (`20.5%` of RR-TB) are RIF-monoresistant rather than MDR — making multi-locus testing (*rpoB*, minus-strand *katG*, *inhA* promoter) essential.\n- **Always plot the denominator beside a rising percentage.** Recorded RIF% rises from **4.22%** (`2008`) to **6.53%** (`2013`), while total records drop fourfold from **58,744** to **14,786** (half-year 2013 + first-test cohort truncation + Xpert rollout).\n- **Every rate here is a conservative lower bound.** Roughly half of confirmed TB patients lacked confirmatory LPA/culture DST and were coded `0`.',
+    'Linking 222,748 routine Western Cape TB records with 448 whole-genome-sequenced Cape Town isolates yields seven actionable lessons:',
+    '- **Proportional hotspots sit on the rural West Coast and Garden Route, while absolute caseload sits in Cape Town.** Matzikama (**12.07% RIF, 9.50% MDR**) and Cederberg (**10.82% RIF, 9.64% MDR**) experience nearly **3×** Cape Town’s rate (**4.35% RIF, 3.55% MDR**), yet Cape Town’s **154 clinics** hold **67.7%** of all confirmed TB records (`150,870`) and **65.3%** of all MDR cases (`5,353 / 8,200`).\n- **Rifampicin-only screening misses 4,069 INH-monoresistant cases (`28.3%` of all 14,387 resistant records).** Another **2,118** records (`20.5%` of RR-TB) are RIF-monoresistant rather than MDR — making multi-locus testing essential.\n- **Always plot the denominator beside a rising percentage.** Recorded RIF% rises from **4.22%** (`2008`) to **6.53%** (`2013`), while total records drop fourfold from **58,744** to **14,786** (half-year 2013 + first-test cohort truncation + Xpert rollout).\n- **Every routine surveillance rate here is a conservative lower bound.** Roughly half of confirmed TB patients lacked confirmatory LPA/culture DST and were coded `0`.\n- **Multi-locus WHO rules dramatically outperform single-locus screens — and expose every discordant mechanism.** Adding the *inhA* promoter (`-15C>T`, `-17G>T`) to minus-strand *katG* (`S315T`) lifts INH sensitivity by **+41.5 points** (from **31.7%** to **73.2%**, specificity **99.5%**). In *rpoB* RRDR (**Se = 85.7%, Sp = 98.2%**), all **7/7** phenotypic "false positives" are borderline WHO Group 1 **`rpoB L452P`** isolates (`MIC 0.12–0.25 mg/L`), while **2/6** RRDR "false negatives" are a **0-SNP identical `rpoB V170F` pair** outside the 81 bp RRDR. Meanwhile, exact-token *gyrA* rules flag **7 real pre-XDR Beijing isolates** while cleanly ignoring **405** isolates carrying benign **`gyrA S95T`**. Under `DA1.2`, PPV and NPV are rightly withheld.\n- **Lineage 2 Beijing concentrates Cape Town’s MDR-TB 11-fold.** In CRyPTIC Site 20, Lineage 2 carries **14.3% RIF-R** and **9.1% MDR** (`16/175`) versus **5.7% RIF-R** and **0.8% MDR** (`2/244`) in Lineage 4.\n- **Nearly one-third of Cape Town DR-TB isolates cluster within `<= 5` resistance-masked core SNPs.** Across 64 DR-TB genomes (`5,066` masked sites), **20 isolates (`31.3%`)** form **8 recent-transmission clusters** (**17 links**), anchored by a **6-isolate `rpoB D435F` outbreak cluster** (`2–5 SNPs`) and a **1-SNP Lineage 2 pre-XDR pair** (`ERS6421797`–`ERS6422125`).',
   ].join('\n\n'),
   'role:storyAbout': [
-    '**Fully open, lossless aggregation (CC0-1.0).** `scripts/prepare.py` aggregates all `222,748` Dryad rows (`geospatial_tb_south_africa_tab-delim.txt`, CC0-1.0) deterministically into clinic-year (`2,097` rows), clinic (`397` rows), subdistrict (`25` rows), annual phenotype (`24` rows), annual total (`6` rows), and demographic (`29` rows) CSVs — preserving exact province totals (`222,748` tested, `10,318` RIF, `12,269` INH, `8,200` MDR) with zero patient-identifying rows.',
+    '**Fully open, lossless routine aggregation (CC0-1.0).** `scripts/prepare.py` aggregates all `222,748` Dryad rows (`geospatial_tb_south_africa_tab-delim.txt`, CC0-1.0) deterministically into clinic-year (`2,097` rows), clinic (`397` rows), subdistrict (`25` rows), annual phenotype (`24` rows), annual total (`6` rows), and demographic (`29` rows) CSVs — preserving exact province totals (`222,748` tested, `10,318` RIF, `12,269` INH, `8,200` MDR) with zero patient-identifying rows.',
     '**100% spatial match across 25 municipalities.** `geo/western-cape-25-subdistricts.geojson` is filtered from geoBoundaries `gbOpen` `ZAF/ADM3` snapshot `1c423398` (OCHA ROSEA / South African Municipal Demarcation Board, 2020 vintage, CC BY 3.0 IGO). All `597/597` raw clinic coordinates (`397` rounded clinic codes) and `222,748/222,748` records fell cleanly inside the 25 municipalities; the `2008–2013` data vs. `2020` boundary vintage gap is declared explicitly.',
+    '**Real Cape Town WGS + UKMYC6 DST cohort (CC BY 4.0) with MNV-aware calling.** `scripts/prepare.py` parses all `448/448` University of Cape Town (CRyPTIC Site 20) Clockwork masked VCFs directly against NCBI RefSeq H37Rv (`NC_000962.3`) — handling multi-allelic `PASS` genotypes and phased multi-nucleotide variants (recovering the 6-isolate `rpoB D435F` MNV and 7 *cis*-phased `gyrA QRDR + S95T` haplotypes) — and builds the `64`-isolate × `5,066`-site resistance-masked core-SNP alignment (`rpoB`, `katG`, `inhA`, `gyrA` full loci excluded). Every isolate is keyed solely by public ENA accession (`ERS*`).',
     '**Upstream count discrepancies reported verbatim.** McIntosh et al. abstract reports `10,255 / 222,735` people; Table 1 reports `10,762 / 231,844` episodes (8,947 people had >1 episode); Dryad holds `10,318 / 222,748` rows (including 48 location codes with `< 20` records). No undocumented reconciliation is invented.',
   ].join('\n\n'),
   'role:storyCredits': [
-    '**Primary surveillance dataset:** McIntosh AI, Jenkins HE, Horsburgh CR, Jones HE, Zunza M, Seddon JA, Schaaf HS, Hesseling AC, White LF. *Using routinely collected laboratory data to identify high rifampicin-resistant tuberculosis burden communities in the Western Cape Province, South Africa: A retrospective spatiotemporal analysis.* **PLoS Medicine** 2018;15(8):e1002638. doi:10.1371/journal.pmed.1002638 ([PMC6103505](https://pmc.ncbi.nlm.nih.gov/articles/PMC6103505/), **CC BY 4.0**). Dryad dataset: doi:10.5061/dryad.34hp52d (**CC0-1.0**).',
+    '**Routine surveillance dataset (Workflows 1–3):** McIntosh AI, Jenkins HE, Horsburgh CR, Jones HE, Zunza M, Seddon JA, Schaaf HS, Hesseling AC, White LF. *Using routinely collected laboratory data to identify high rifampicin-resistant tuberculosis burden communities in the Western Cape Province, South Africa: A retrospective spatiotemporal analysis.* **PLoS Medicine** 2018;15(8):e1002638. doi:10.1371/journal.pmed.1002638 ([PMC6103505](https://pmc.ncbi.nlm.nih.gov/articles/PMC6103505/), **CC BY 4.0**). Dryad dataset: doi:10.5061/dryad.34hp52d (**CC0-1.0**).',
+    '**Cape Town WGS + DST cohort (Workflows 4–5):** The CRyPTIC Consortium. *A data compendium associating the genomes of 12,289 Mycobacterium tuberculosis isolates with quantitative resistance phenotypes to 13 antibiotics.* **PLoS Biology** 2022;20(8):e3001721. doi:10.1371/journal.pbio.3001721 (**CC BY 4.0**; Site 20, University of Cape Town, 448 isolates via EBI FTP / ENA).',
+    '**Reference genome & WHO catalogue:** *Mycobacterium tuberculosis* H37Rv RefSeq `NC_000962.3` (NCBI, **U.S. Public Domain**); WHO *Catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance*, 2nd ed. (2023, **ODC-By v1.0**).',
     '**Administrative boundaries:** geoBoundaries `gbOpen` `ZAF/ADM3` (OCHA ROSEA / South African Municipal Demarcation Board, 2020, **CC BY 3.0 IGO**).',
-    '**Worked example licence:** CC0-1.0 for derived Dryad tables; CC BY 4.0 for narrative and diagrams; Apache-2.0 for scripts (see `LICENSE` and `NOTICE.txt`).',
+    '**Worked example licence:** CC0-1.0 for derived Dryad tables; CC BY 4.0 for CRyPTIC-derived files, narrative, and diagrams; Apache-2.0 for scripts (see `LICENSE` and `NOTICE.txt`).',
   ].join('\n\n'),
 };
 
@@ -661,10 +937,35 @@ const notes = [
     about: 'chart_age_rif',
   },
   {
+    kind: 'authored', id: 'ch8-da-rif-inh', section: 'Results', fn: 'finding',
+    text: [
+      '**Multi-locus WHO TB rules and honest diagnostic accuracy (Part 4a):** Moving from provincial clinic surveillance to **448** whole-genome-sequenced *M. tuberculosis* isolates from **University of Cape Town (CRyPTIC Site 20, CC BY 4.0)** shows both the power and the exact biological edge cases of genotypic resistance prediction:',
+      '- **Isoniazid (`n = 436` with UKMYC6 DST):** Testing minus-strand ***katG* `S315T` alone** achieves **100.0% specificity (`395/395`)** but only **31.71% sensitivity (`13/41`, exact 95% CI `18.08%–48.09%`)**. Adding the ***inhA* promoter (`-15C>T`, `-17G>T`)** lifts sensitivity by **+41.5 percentage points to 73.17% (`30/41`, 95% CI `57.06%–85.78%`)** at **99.49% specificity (`393/395`, Wilson 95% CI `98.17%–99.86%`)** — directly answering why Part 2a’s 4,069 INH-monoresistant patients require multi-locus panels.\n- **Rifampicin (`n = 439` with UKMYC6 DST):** WHO Group 1 ***rpoB* RRDR** rules achieve **85.71% sensitivity (`36/42`, 95% CI `71.46%–94.57%`)** and **98.24% specificity (`390/397`, Wilson 95% CI `96.41%–99.14%`)**. Remarkably, **all 7/7 "false positives"** carry borderline WHO Group 1 **`rpoB L452P`** (`MIC 0.12–0.25 mg/L < 0.5 mg/L` ECOFF), while **2/6 "false negatives"** are a **0-SNP identical pair carrying non-RRDR `rpoB V170F`** (outside Xpert’s 81 bp target) and **2/6** are sub-consensus `MIN_FRS` heteroresistance calls.\n- **Fluoroquinolones (`gyrA` QRDR):** Exact-token matching flags **7 real Lineage 2 pre-XDR isolates** (`A90V` × 3, `D94G` × 3, `S91P` × 1; **6/7 LEV-R**) while cleanly passing **all 405** isolates carrying only benign **`gyrA S95T`**.\n- **Design honesty (`DA1.2`):** Because CRyPTIC Site 20 enriched for drug-resistant isolates, Fieldwork’s `Study design` (`diagnostic-accuracy`, `DA1.2`) reports Sensitivity and Specificity and **withholds PPV and NPV**.',
+    ].join('\n\n'),
+    about: 'tbl_da_inh',
+  },
+  {
+    kind: 'authored', id: 'ch9-lineage-beijing', section: 'Results', fn: 'finding',
+    text: [
+      '**Lineage 2 Beijing concentrates Cape Town’s MDR-TB 11-fold (Part 4b):** Stratifying the 439 Cape Town isolates with valid RIF DST by *M. tuberculosis* lineage (`chart_lin_mdr`, `chart_lin_rif`) reveals a stark evolutionary asymmetry between the two dominant lineages in South Africa:',
+      '- **Lineage 2 (Beijing, `n = 175`):** **14.29% RIF-resistant (`25/175`, exact 95% CI `9.46%–20.36%`)** and **9.14% MDR (`16/175`, 95% CI `5.32%–14.42%`)** — holding **16 of 19 MDR isolates (`84.2%`)** and **all 7/7 `gyrA` pre-XDR isolates**.\n- **Lineage 4 (Euro-American, `n = 244`):** **5.74% RIF-resistant (`14/244`, 95% CI `3.17%–9.44%`)** and **0.82% MDR (`2/244`, 95% CI `0.10%–2.93%`)** — **11× lower MDR prevalence** than Lineage 2 Beijing.',
+    ].join('\n\n'),
+    about: 'chart_lin_mdr',
+  },
+  {
+    kind: 'authored', id: 'ch10-dr-clusters', section: 'Results', fn: 'finding',
+    text: [
+      '**Resistance-masked core-SNP transmission clusters in Cape Town DR-TB (Part 5):** Computing pairwise SNP distances across **5,066 genome-wide PASS core SNPs** (with full *rpoB*, *katG*, *inhA*, and *gyrA* resistance loci excluded to prevent convergent drug-selection false clustering) across all **64 Cape Town DR-TB isolates** identifies **17 recent-transmission links (`<= 5 SNPs`, Walker et al. 2013 threshold)** connecting **20 clustered isolates (`31.3%`)** into **8 distinct clusters** (`net_tb_clusters`):',
+      '- **Cluster 4 (6 isolates, Lineage 4.4.1.1, `2–5 SNPs`):** `ERS6421528`, `ERS6421558`, `ERS6421559`, `ERS6421560`, `ERS6421569`, and `ERS6422176` — an active Cape Town RIF-monoresistant outbreak sharing the multi-nucleotide variant **`rpoB D435F`** (`761108: GGA>GTT`).\n- **Seven tight 2-isolate pairs (`0–2 SNPs`):** including a **0-SNP identical non-RRDR `rpoB V170F` pair** (`ERS6421492`–`ERS6421719`), a **1-SNP Lineage 2.2.1 pre-XDR-TB pair** (`ERS6421797`–`ERS6422125`: `rpoB D435V + katG S315T + inhA -17G>T + gyrA A90V`, resistant to RIF, INH, and LEV), a **1-SNP `inhA -15C>T` INH-monoresistant pair** (`ERS6421494`–`ERS6421813`), and a **2-SNP Lineage 2.2 MDR pair** (`ERS6421789`–`ERS6421798`).',
+      'Relaxing the threshold to `<= 12 SNPs` (`tbl_snp12`) expands the network from **17** to **39 links**, showing how recent-transmission cluster definitions respond to the SNP cutoff without ever collapsing phylogenetically unrelated resistance mutations.',
+    ].join('\n\n'),
+    about: 'net_tb_clusters',
+  },
+  {
     kind: 'authored', id: 'explore-roadmap', section: 'Methods', fn: 'rationale',
     text: [
       '**1. Conceptual Roadmap: From Routine Clinic DST to Multi-Locus TB Genomics**',
-      'Stage 1 (the 3 workflows in this project) extracts every spatial, temporal, and demographic lesson available in McIntosh et al.’s CC0 laboratory archive. Stage 2 will add the Genomic Epidemiology domain pack (H37Rv *rpoB* / *inhA* promoter / minus-strand *katG* / *gyrA* calling, WHO TB Catalogue rules, `Two-by-two` genotype-to-phenotype diagnostic accuracy, and resistance-masked `<= 5 SNP` clustering).',
+      'Workflows 1–3 extract every spatial, temporal, and demographic lesson available in McIntosh et al.’s CC0 provincial laboratory archive; Workflows 4–5 bring real University of Cape Town CRyPTIC Site 20 genomes directly into Fieldwork for multi-locus WHO resistance screening, `DA1.2` diagnostic accuracy, lineage comparison, and resistance-masked `<= 5 SNP` clustering.',
     ].join('\n\n'),
     image: d1,
   },
@@ -692,6 +993,9 @@ const story = {
     {id: 'ch5-yr-rif', workflow: 'western-cape-dr-tb-2018/w2', node: 'chart_yr_rif', title: 'Part 2b · Apparent annual rise in RIF% (4.2% → 6.5%)', note: 'ch5-yr-rif', date: '2008-01-01', dateEnd: '2012-12-31'},
     {id: 'ch6-denom-trap', workflow: 'western-cape-dr-tb-2018/w2', node: 'chart_denom_drop', title: 'Part 2c · The denominator-contraction trap (58,744 → 14,786 in half-year 2013)', note: 'ch6-denom-trap', date: '2013-01-01', dateEnd: '2013-06-30'},
     {id: 'ch7-age-sex', workflow: 'western-cape-dr-tb-2018/w3', node: 'chart_age_rif', title: 'Part 3 · Rifampicin resistance across age bands (keeping 19,084 unrecorded visible)', note: 'ch7-age-sex'},
+    {id: 'ch8-da-rif-inh', workflow: 'western-cape-dr-tb-2018/w4', node: 'tbl_da_inh', title: 'Part 4a · Multi-locus WHO TB accuracy: katG + inhA lifts INH sensitivity +41.5 pts (PPV/NPV withheld)', note: 'ch8-da-rif-inh'},
+    {id: 'ch9-lineage-beijing', workflow: 'western-cape-dr-tb-2018/w4', node: 'chart_lin_mdr', title: 'Part 4b · Lineage 2 Beijing concentrates Cape Town MDR-TB 11-fold (9.1% vs. 0.8%)', note: 'ch9-lineage-beijing'},
+    {id: 'ch10-dr-clusters', workflow: 'western-cape-dr-tb-2018/w5', node: 'net_tb_clusters', title: 'Part 5 · Cape Town DR-TB transmission clusters (<= 5 resistance-masked core SNPs)', note: 'ch10-dr-clusters'},
   ],
   explore: {
     notes: ['explore-roadmap', 'explore-guardrails'],
@@ -703,16 +1007,16 @@ const story = {
 };
 
 const validStory = readStory(story, workflows.map(w => w.key));
-if (!validStory || validStory.marks.length !== 7 || validStory.explore?.notes.length !== 2) {
+if (!validStory || validStory.marks.length !== 10 || validStory.explore?.notes.length !== 2) {
   throw new Error('Story failed readStory validation!');
 }
 
-const now = '2026-12-16T10:15:00.000Z';
+const now = '2026-12-16T15:30:00.000Z';
 const project = {
   schema: 'fieldwork/project/2',
   id: 'western-cape-dr-tb-2018',
-  name: 'Drug-resistant tuberculosis in the Western Cape, South Africa (2008–2013)',
-  subject: '222,748 confirmed TB laboratory records across 397 clinics and 25 local municipalities (McIntosh et al., PLoS Med 2018, CC0-1.0)',
+  name: 'Drug-resistant tuberculosis in the Western Cape, South Africa (2008–2013 & Cape Town WGS)',
+  subject: '222,748 Western Cape TB laboratory records (McIntosh et al. 2018, CC0-1.0) paired with 448 University of Cape Town M. tuberculosis genomes (CRyPTIC Site 20, CC BY 4.0)',
   targets: ['story-map'],
   workflows: workflows.map(({key}) => key),
   createdAt: now,
@@ -724,7 +1028,7 @@ const project = {
 
 const validatedProject = validateProject(project);
 if (validatedProject.notes?.length !== notes.length) throw new Error('validateProject dropped notes!');
-if (validatedProject.story?.marks?.length !== 7 || validatedProject.story?.explore?.notes?.length !== 2) {
+if (validatedProject.story?.marks?.length !== 10 || validatedProject.story?.explore?.notes?.length !== 2) {
   throw new Error('validateProject dropped story items!');
 }
 
@@ -745,7 +1049,7 @@ console.log(`\nWrote ${outPath}: ${gz.length.toLocaleString('en')} bytes (sha256
 const decompressed = JSON.parse(gunzipSync(readFileSync(outPath)).toString('utf8'));
 const readBack = readProjectDocument(decompressed);
 const projectBack = validateProject(readBack.project);
-if (readBack.workflows.length !== 3) throw new Error('Expected 3 workflows on readBack');
+if (readBack.workflows.length !== 5) throw new Error('Expected 5 workflows on readBack');
 if (Object.keys(readBack.images ?? {}).length !== 2) throw new Error('Expected 2 images on readBack');
 if (projectBack.notes?.length !== notes.length) throw new Error('Round-trip lost notes!');
 for (let i = 0; i < readBack.workflows.length; i++) {
@@ -756,4 +1060,4 @@ for (let i = 0; i < readBack.workflows.length; i++) {
     throw new Error(`Round-trip workflow ${i + 1} failed execution!`);
   }
 }
-console.log(`Round-trip verified: validateProject OK (${projectBack.notes.length} notes, 2 diagrams, ${projectBack.story.marks.length} chapters, ${projectBack.story.explore.notes.length} Explore stops); 3/3 hydrated workflows executed cleanly.`);
+console.log(`Round-trip verified: validateProject OK (${projectBack.notes.length} notes, 2 diagrams, ${projectBack.story.marks.length} chapters, ${projectBack.story.explore.notes.length} Explore stops); 5/5 hydrated workflows executed cleanly.`);

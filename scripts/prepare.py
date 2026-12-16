@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 from collections import defaultdict
@@ -412,6 +413,187 @@ def main() -> None:
         "features": len(wc_features),
     }
 
+    # 3h. Stage 2 Genomic Layer: 448 real University of Cape Town CRyPTIC isolates (CC BY 4.0)
+    #     + 64 DR-TB resistance-masked core-SNP alignment FASTA + H37Rv NC_000962.3 4-locus reference
+    cryptic_reuse_p = src / "CRyPTIC_reuse_table_20240917.csv"
+    cryptic_gen_p = src / "GENOMES.csv.gz"
+    h37rv_p = src / "h37rv-4loci.fasta"
+    vcf_dir = src / "cryptic-site20-vcfs"
+
+    CODONS = {
+        "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L", "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+        "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M", "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+        "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S", "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+        "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T", "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+        "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*", "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+        "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K", "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+        "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W", "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+        "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R", "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G",
+    }
+    COMP = str.maketrans("ACGT", "TGCA")
+    rc = lambda s: s.translate(COMP)[::-1]
+    LOCI = [
+        ("gyrA", 7524, 7631, "cds", "+", 75),
+        ("rpoB", 761064, 761216, "cds", "+", 420),
+        ("inhA_promoter", 1673380, 1673449, "nt", "+", -60),
+        ("katG", 2155077, 2155229, "cds", "-", 295),
+    ]
+    DR_MASK_RANGES = [(7302, 9818), (759807, 763325), (1673340, 1675011), (2153889, 2156111)]
+
+    h37rv_refs: dict[str, str] = {}
+    cur_l = None
+    for line in h37rv_p.read_text(encoding="utf-8").splitlines():
+        if line.startswith(">"):
+            cur_l = line[1:].split()[0]
+            h37rv_refs[cur_l] = ""
+        elif cur_l:
+            h37rv_refs[cur_l] += line.strip().upper()
+    ref_out = DATA_DIR / "mtb-h37rv-4loci-reference.fasta"
+    ref_out.write_bytes(h37rv_p.read_bytes())
+    file_records.append({
+        "file": str(ref_out.relative_to(ROOT)),
+        "bytes": ref_out.stat().st_size,
+        "sha256": sha256_file(ref_out),
+        "sequences": len(h37rv_refs),
+    })
+
+    site20_reuse = {
+        r["UNIQUEID"]: r
+        for r in csv.DictReader(cryptic_reuse_p.open(encoding="utf-8"))
+        if r["UNIQUEID"].startswith("site.20.")
+    }
+    site20_gen = {}
+    with gzip.open(cryptic_gen_p, "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["UNIQUEID"] in site20_reuse:
+                site20_gen[r["UNIQUEID"]] = r
+
+    cryptic_rows = []
+    dr_snps_by_ena: dict[str, dict[int, str]] = {}
+    dr_ref_base: dict[int, str] = {}
+    for uid in sorted(site20_reuse):
+        meta = site20_reuse[uid]
+        gen = site20_gen[uid]
+        ena = meta["ENA_SAMPLE"].strip()
+        rif_p = meta["RIF_BINARY_PHENOTYPE"].strip() or "NA"
+        inh_p = meta["INH_BINARY_PHENOTYPE"].strip() or "NA"
+        lev_p = meta["LEV_BINARY_PHENOTYPE"].strip() or "NA"
+        is_dr = rif_p == "R" or inh_p == "R"
+
+        seq_edits = {name: list(h37rv_refs[name]) for name, *_ in LOCI}
+        non_rrdr_rpob: list[str] = []
+        iso_snps: dict[int, str] = {}
+        with gzip.open(vcf_dir / f"{uid}.vcf.gz", "rt", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("#"):
+                    continue
+                parts = line.rstrip("\n").split("\t")
+                pos = int(parts[1])
+                ref_b, alt_field, flt = parts[3], parts[4], parts[6]
+                if flt != "PASS" or alt_field == ".":
+                    continue
+                gt = parts[9].split(":")[0]
+                alleles = gt.replace("|", "/").split("/")
+                if len(set(alleles)) != 1 or alleles[0] in ("0", "."):
+                    continue
+                ai = int(alleles[0]) - 1
+                alt_list = alt_field.split(",")
+                if ai < 0 or ai >= len(alt_list):
+                    continue
+                alt_b = alt_list[ai]
+                if len(ref_b) == len(alt_b) and all(c in "ACGT" for c in ref_b + alt_b):
+                    for offset, (rb, ab) in enumerate(zip(ref_b, alt_b)):
+                        if rb == ab:
+                            continue
+                        p_i = pos + offset
+                        for name, s, e, *_ in LOCI:
+                            if s <= p_i <= e:
+                                seq_edits[name][p_i - s] = ab
+                        if p_i == 760314 and rb == "G" and ab == "T":
+                            non_rrdr_rpob.append("V170F")
+                        elif p_i == 761277 and rb == "A" and ab == "T":
+                            non_rrdr_rpob.append("I491F")
+                        if is_dr and not any(lo <= p_i <= hi for lo, hi in DR_MASK_RANGES):
+                            iso_snps[p_i] = ab
+                            dr_ref_base[p_i] = rb
+        if is_dr:
+            dr_snps_by_ena[ena] = iso_snps
+
+        called: dict[str, list[str]] = {}
+        for name, s, e, kind, strand, start_num in LOCI:
+            rs = h37rv_refs[name]
+            qs = "".join(seq_edits[name])
+            muts = []
+            if kind == "nt":
+                for i, (rb, qb) in enumerate(zip(rs, qs)):
+                    if rb != qb:
+                        pnum = start_num + i
+                        if pnum >= 0:
+                            pnum += 1
+                        muts.append(f"{pnum}{rb}>{qb}")
+            else:
+                rs2 = rc(rs) if strand == "-" else rs
+                qs2 = rc(qs) if strand == "-" else qs
+                for ci in range(len(rs2) // 3):
+                    ra = CODONS.get(rs2[ci * 3 : ci * 3 + 3], "?")
+                    qa = CODONS.get(qs2[ci * 3 : ci * 3 + 3], "?")
+                    if ra != qa:
+                        muts.append(f"{ra}{start_num + ci}{qa}")
+            called[name] = muts
+
+        pheno_label = (
+            "MDR (RIF+INH)" if (rif_p == "R" and inh_p == "R")
+            else "RIF-monoresistant" if (rif_p == "R" and inh_p == "S")
+            else "INH-monoresistant" if (rif_p == "S" and inh_p == "R")
+            else "Susceptible (RIF+INH)" if (rif_p == "S" and inh_p == "S")
+            else "Incomplete DST"
+        )
+        lin1 = (gen.get("MYKROBE_LINEAGE_NAME_1") or gen.get("LINEAGE_NAME") or "Unknown").strip()
+        lin2 = (gen.get("MYKROBE_LINEAGE_NAME_2") or "").strip()
+        cryptic_rows.append({
+            "ena_sample": ena,
+            "lineage": lin1,
+            "sublineage": lin2,
+            "rif_dst": rif_p,
+            "rif_mic": meta["RIF_MIC"].strip(),
+            "inh_dst": inh_p,
+            "inh_mic": meta["INH_MIC"].strip(),
+            "lev_dst": lev_p,
+            "rpob_mutations": ", ".join(called["rpoB"]) if called["rpoB"] else "None",
+            "rpob_outside_rrdr": ", ".join(non_rrdr_rpob) if non_rrdr_rpob else "None",
+            "katg_mutations": ", ".join(called["katG"]) if called["katG"] else "None",
+            "inha_promoter_mutations": ", ".join(called["inhA_promoter"]) if called["inhA_promoter"] else "None",
+            "gyra_mutations": ", ".join(called["gyrA"]) if called["gyrA"] else "None",
+            "dr_phenotype": pheno_label,
+            "isolates": 1,
+            "rif_r_num": 1 if rif_p == "R" else 0,
+            "rif_tested_num": 1 if rif_p in ("R", "S") else 0,
+            "mdr_num": 1 if (rif_p == "R" and inh_p == "R") else 0,
+        })
+
+    file_records.append(write_csv(
+        DATA_DIR / "cryptic-cape-town-448-isolates.csv",
+        list(cryptic_rows[0].keys()),
+        cryptic_rows,
+    ))
+
+    # Build aligned resistance-masked core-SNP FASTA for the 64 DR-TB Cape Town isolates
+    core_positions = sorted(dr_ref_base)
+    dr_fasta_lines = []
+    for ena in sorted(dr_snps_by_ena):
+        snps = dr_snps_by_ena[ena]
+        seq = "".join(snps.get(pos, dr_ref_base[pos]) for pos in core_positions)
+        dr_fasta_lines.append(f">{ena} CapeTown_CRyPTIC_Site20_DR_masked_core_SNPs ({len(core_positions)}bp)\n{seq}\n")
+    dr_fasta_path = DATA_DIR / "cryptic-cape-town-64-dr-core-snps.fasta"
+    dr_fasta_path.write_text("".join(dr_fasta_lines), encoding="utf-8")
+    file_records.append({
+        "file": str(dr_fasta_path.relative_to(ROOT)),
+        "bytes": dr_fasta_path.stat().st_size,
+        "sha256": sha256_file(dr_fasta_path),
+        "sequences": len(dr_snps_by_ena),
+        "aligned_bp": len(core_positions),
+    })
+
     # 4. Write provenance.json
     archives = [
         {
@@ -437,6 +619,29 @@ def main() -> None:
             "sha256": sha256_file(s3_path),
             "licence": "CC-BY-4.0",
         })
+    archives.extend([
+        {
+            "file": cryptic_reuse_p.name,
+            "url": "http://ftp.ebi.ac.uk/pub/databases/cryptic/release_june2022/reuse/CRyPTIC_reuse_table_20240917.csv",
+            "bytes": cryptic_reuse_p.stat().st_size,
+            "sha256": sha256_file(cryptic_reuse_p),
+            "licence": "CC-BY-4.0",
+        },
+        {
+            "file": cryptic_gen_p.name,
+            "url": "http://ftp.ebi.ac.uk/pub/databases/cryptic/release_june2022/reproducibility/data_tables/cryptic-analysis-group/GENOMES.csv.gz",
+            "bytes": cryptic_gen_p.stat().st_size,
+            "sha256": sha256_file(cryptic_gen_p),
+            "licence": "CC-BY-4.0",
+        },
+        {
+            "file": h37rv_p.name,
+            "url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_000962.3",
+            "bytes": h37rv_p.stat().st_size,
+            "sha256": sha256_file(h37rv_p),
+            "licence": "U.S. Public Domain (NCBI RefSeq)",
+        },
+    ])
 
     provenance = {
         "schema": "fieldwork/example-provenance/1",
@@ -461,8 +666,8 @@ def main() -> None:
         ],
         "archives": archives,
         "licence": {
-            "stated": "CC0-1.0 for laboratory surveillance data derived from McIntosh et al. 2018 (Dryad doi:10.5061/dryad.34hp52d); CC-BY-4.0 for accompanying methods/S3 Text and diagrams; CC-BY-3.0-IGO for South Africa ADM3 local municipality boundaries (OCHA ROSEA / South African Municipal Demarcation Board via geoBoundaries); Apache-2.0 for scripts/.",
-            "note": "Zero patient-identifying records are bundled: all 222,748 Dryad rows are aggregated losslessly to clinic-by-year, subdistrict, annual phenotype, and age-by-sex counts. No GADM non-commercial polygons and no CC-BY-NC-SA WHO PDF tables are redistributed.",
+            "stated": "CC0-1.0 for McIntosh et al. 2018 Western Cape laboratory surveillance tables (Dryad doi:10.5061/dryad.34hp52d); CC-BY-4.0 for CRyPTIC Site 20 University of Cape Town genotype-phenotype data (PLoS Biol 2022, doi:10.1371/journal.pbio.3001721), S3 Text, narrative, and diagrams; U.S. Public Domain for NCBI RefSeq H37Rv (NC_000962.3); CC-BY-3.0-IGO for South Africa ADM3 local municipality boundaries (OCHA ROSEA / South African Municipal Demarcation Board via geoBoundaries); Apache-2.0 for scripts/.",
+            "note": "Zero patient-identifying records are bundled: McIntosh rows are aggregated losslessly, CRyPTIC isolates are keyed only by public ENA accessions (ERS*), and no CC-BY-NC-SA or GADM non-commercial files are redistributed.",
         },
         "derivation": (
             "Deterministic build via scripts/prepare.py from Dryad geospatial_tb_south_africa_tab-delim.txt (222,748 rows, "
