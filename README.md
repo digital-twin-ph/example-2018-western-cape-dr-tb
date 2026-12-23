@@ -2,12 +2,24 @@
 
 A reproducible spatial, epidemiological, and bacterial genomic epidemiology worked example for Fieldwork (`0.232+`), pairing **222,748** microbiologically confirmed Western Cape tuberculosis laboratory records across **397** clinics and **25** local municipalities (**McIntosh et al., *PLoS Med* 2018; Dryad CC0-1.0** + **geoBoundaries `ZAF/ADM3`, CC BY 3.0 IGO**) with **448** whole-genome-sequenced *Mycobacterium tuberculosis* isolates from **University of Cape Town (CRyPTIC Site 20, *PLoS Biol* 2022, CC BY 4.0)** anchored to **NCBI RefSeq H37Rv (`NC_000962.3`, Public Domain)**.
 
-## What is inside (5 offline-runnable workflows + 10-chapter Story Map)
+## What is inside (6 offline-runnable workflows + 10-chapter Story Map)
 
 ### Stage 1 — Routine Clinic Surveillance (`222,748` records, 2008–2013)
 - **Workflow 1 — Subdistrict burden & spatial hotspots:** Maps RIF-resistant and MDR-TB rates with exact Clopper-Pearson (`n < 300`) and Wilson (`n >= 300`) 95% confidence intervals across all 25 Western Cape municipalities, computes queen-contiguity **Moran’s I = 0.473** (`z = 3.87`, permutation `p = 0.001`), and layers all 397 clinics to contrast rural proportional hotspots (**Matzikama 12.07%**, **Cederberg 10.82%**) against metro caseload (**City of Cape Town 150,870 records = 67.7%**, **5,353 / 8,200 MDR = 65.3%**).
 - **Workflow 2 — Resistance phenotypes & the denominator-contraction trap:** Quantifies **4,069 INH-monoresistant records** (`28.3%` of all `14,387` resistant TB) missed by rifampicin-only screening, and plots the fourfold annual denominator drop (`58,744` in `2008` → `14,786` in half-year `2013`) right beside the apparent rise in RIF% (`4.22%` → `6.53%`).
 - **Workflow 3 — Age, sex & subdistrict scale (missingness kept visible):** Shows working-age peak (`25–34: 4.94%`), near-identical Female (`4.68%`) vs. Male (`4.64%`) rates, and reveals that `19,084` records with unrecorded age carry the highest RIF resistance (`5.33%`).
+- **Workflow 6 — Does rifampicin resistance differ by sex, once age is allowed for?** Standardizes each sex's
+  rifampicin resistance directly by age group (Fieldwork's Rate with a denominator): each sex's rate in every age group,
+  weighted by everyone tested in that age group (Total within groups over `data/western-cape-demographics.csv`), with
+  Fay and Feuer's gamma 95% interval. Female `4.68%` crude becomes `4.67%` (`4.52%–4.81%`), Male `4.64%` becomes
+  `4.64%` (`4.51%–4.76%`): age explains none of the small difference between them. Sex not recorded moves most,
+  `4.13%` to `3.77%` (`3.37%–4.22%`), because `38.5%` of its records also have no age recorded,
+  against `8.6%` of everyone, and that age group has the highest resistance.
+  Intersex / indeterminate people (13 records) were tested in five of the eight age groups, so they have no
+  standardized figure: a missing age group is not a rate of zero. The age group `Not recorded` is a stratum like any
+  other, as the file has it. Built through the Fieldwork interface by `tests/western-cape-tb-age-standardized.browser.mjs`
+  in Fieldwork, every figure checked against scipy 1.18.1; `scripts/build-project.mjs` does not build it, so rebuilding
+  the project with that script drops it.
 
 ### Stage 2 — Multi-Locus Bacterial Genomic Epidemiology (`448` Cape Town genomes, CRyPTIC Site 20)
 - **Workflow 4 — Multi-locus WHO TB rules, `DA1.2` diagnostic accuracy & Lineage 2 Beijing concentration:** Evaluates whole-token (`containsToken`) WHO TB Mutation Catalogue 2nd ed. Group 1 rules across *rpoB* RRDR (`+`), minus-strand *katG* (`-`), *inhA* promoter (`+`), and *gyrA* QRDR (`+`, explicitly excluding benign `S95T` present in `405/448 = 90.4%` of isolates) against UKMYC6 microdilution phenotypic DST under `Study design` (`diagnostic-accuracy`, `DA1.2` — withholding PPV and NPV honestly):
